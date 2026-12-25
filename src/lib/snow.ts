@@ -77,39 +77,61 @@ function caps() {
     });
 }
 
+// One snow crystal, drawn once at its own size. Six equal arms; far ones are plain stars, near ones have branches of three kinds
+const branches: [number, number][][] = [[[0.5, 0.34], [0.76, 0.22]], [[0.36, 0.26], [0.62, 0.36]], [[0.62, 0.38]]]; // place on the arm, length
+function crystal(r: number, ratio: number) {
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d')!, half = Math.ceil((r + 1) * ratio);
+  canvas.width = canvas.height = half * 2;
+  g.translate(half, half);
+  g.scale(ratio, ratio);
+  g.strokeStyle = '#eef4ff';
+  g.lineWidth = Math.max(0.8, r * 0.13);
+  g.lineCap = 'round';
+  const kind = r < 4 ? [] : branches[Math.floor(Math.random() * branches.length)];
+  for (let arm = 0; arm < 6; arm++) {
+    g.beginPath();
+    g.moveTo(0, 0); g.lineTo(0, -r);
+    for (const [at, long] of kind) { g.moveTo(-long * r * 0.87, -(at + long * 0.5) * r); g.lineTo(0, -at * r); g.lineTo(long * r * 0.87, -(at + long * 0.5) * r); }
+    g.stroke();
+    g.rotate(Math.PI / 3);
+  }
+  return canvas;
+}
+
 // Light snowfall on a canvas; it stops when the tab or the canvas is out of sight
 function snowfall(canvas: HTMLCanvasElement) {
   const g = canvas.getContext('2d')!;
-  let flakes: { x: number; y: number; r: number; v: number; a: number; p: number }[] = [];
-  let w = 0, h = 0, frame = 0, last = 0, on = false, seen = true;
+  let flakes: { x: number; y: number; v: number; a: number; p: number; turn: number; spin: number; look: HTMLCanvasElement }[] = [];
+  let w = 0, h = 0, ratio = 1, frame = 0, last = 0, on = false, seen = true;
   const size = () => {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    ratio = Math.min(devicePixelRatio || 1, 2);
     if (canvas.clientWidth === w && Math.abs(canvas.clientHeight - h) < 120) return;
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * ratio; canvas.height = h * ratio;
-    g.setTransform(ratio, 0, 0, ratio, 0, 0);
-    g.fillStyle = '#eef4ff';
     flakes = Array.from({ length: Math.min(90, Math.max(24, Math.round((w * h) / 11000))) }, () => {
-      const near = Math.random();
-      return { x: Math.random() * w, y: Math.random() * h, r: 0.8 + near * 1.7, v: 14 + near * 30, a: 0.2 + near * 0.45, p: Math.random() * 6.3 };
+      const near = Math.random() ** 1.6, r = 2.6 + near * 6.4;
+      return { x: Math.random() * w, y: Math.random() * h, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), look: crystal(r, ratio) };
     });
   };
+  const clear = () => { g.resetTransform(); g.clearRect(0, 0, canvas.width, canvas.height); };
   const step = (now: number) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    g.clearRect(0, 0, w, h);
+    clear();
     for (const f of flakes) {
-      f.y += f.v * dt; f.p += dt * 0.7; f.x += Math.sin(f.p) * 9 * dt + f.v * 0.12 * dt;
-      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-      if (f.x > w + 4) f.x = -4;
+      f.y += f.v * dt; f.p += dt * 0.7; f.turn += f.spin * dt; f.x += Math.sin(f.p) * 9 * dt + f.v * 0.12 * dt;
+      if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+      if (f.x > w + 10) f.x = -10;
       g.globalAlpha = f.a;
-      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
+      const c = Math.cos(f.turn), n = Math.sin(f.turn);
+      g.setTransform(c, n, -n, c, f.x * ratio, f.y * ratio);
+      g.drawImage(f.look, -f.look.width / 2, -f.look.height / 2);
     }
     frame = requestAnimationFrame(step);
   };
   const update = () => {
     cancelAnimationFrame(frame);
-    if (!on) return g.clearRect(0, 0, w, h);
+    if (!on) return clear();
     if (seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(step); }
   };
   new ResizeObserver(size).observe(canvas);
