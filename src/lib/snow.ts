@@ -85,7 +85,7 @@ for (const [x, y] of [[0, 1], [arm, 0.5], [arm, -0.5]]) { bars.moveTo(-x, -y); b
 
 // The snowfall starts light and gets thicker with the time spent on the site, up to `most` times after `full` seconds.
 // Only visible time counts. It carries over to the next page of the site; a new visit starts light again
-const most = 3, full = 240;
+const most = 3, full = 150;
 let spent = 0;
 function clock() {
   const inside = document.referrer.startsWith(location.origin + '/');
