@@ -3,6 +3,7 @@ export async function check(kind, data, hasPicture) {
   const text = (v) => typeof v === 'string';
   if (kind === 'site') {
     if (!['links', 'slides', 'en', 'pl'].every((k) => data?.[k] && typeof data[k] === 'object')) return 'Plik tekstów jest niepełny';
+    if (![undefined, false, true].includes(data.evenTitles)) return 'Zły zapis ustawienia tytułów';
     if (!Object.values(data.links).every((v) => /^https:\/\/\S+$/.test(v))) return 'Link musi zaczynać się od https://';
     if (!Array.isArray(data.slides) || !data.slides.length) return 'Na górze strony musi zostać co najmniej jeden slajd';
     for (const { slug, image } of data.slides) if (!text(slug) || !(await hasPicture(image))) return `Slajd ${slug}: nie ma obrazu ${image}`;

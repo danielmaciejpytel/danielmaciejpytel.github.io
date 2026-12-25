@@ -70,6 +70,7 @@ export function watch(window, tell) {
 
   const receive = (m) => {
     if (m.type === 'text') document.querySelectorAll('[data-live]').forEach((el) => { if (el.dataset.live === m.path) write(el, m.value); });
+    if (m.type === 'even') document.documentElement.toggleAttribute('data-even', m.on);
     if (m.type === 'select') { mark(same(m.paths)[m.nth] ?? null); if (picked) tell({ type: 'box', box: box(picked) }); }
     if (m.type === 'clear') mark(null);
     if (m.type === 'reload') location.reload();

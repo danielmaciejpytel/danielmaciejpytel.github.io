@@ -89,8 +89,15 @@ const langs = (now, set) => el('div', { className: 'set' }, ['pl', 'en'].map((l)
 /* what can be edited: name of the part of the site, then its fields */
 const siteNames = { tagline: 'Odręczne hasło', bar: 'Tekst na czarnym pasku', intro: 'Opis', browse: 'Pierwszy przycisk', mods: 'Nagłówek modyfikacji', games: 'Nagłówek gier', toolsTitle: 'Nagłówek narzędzi', contactTitle: 'Nagłówek linków', title: 'Tytuł karty w przeglądarce', compareText: 'Podpis animacji', fetched: 'Podpis pod liczbami', snowOn: 'Przycisk, gdy śnieg nie pada', snowOff: 'Przycisk, gdy śnieg pada', downloads: 'Podpis liczby pobrań' };
 const linkNames = { github: 'Link do GitHuba', artstation: 'Link do ArtStation', linkedin: 'Link do LinkedIn' };
+function even() {
+  const input = el('input', { type: 'checkbox', checked: data.site.evenTitles !== false });
+  const show = () => { if (pop) tell({ type: 'even', on: input.checked }); };
+  input.onchange = () => { if (input.checked) delete data.site.evenTitles; else data.site.evenTitles = false; show(); changed(); };
+  pop?.shows.push(show);
+  return [el('label', { className: 'check' }, input, 'Wszystkie tytuły w jednej linii i w jednym rozmiarze'), el('p', { className: 'hint', textContent: 'Gdy jeden się nie mieści, maleją wszystkie razem.' })];
+}
 const projectFields = {
-  name: (p, l) => local(p, l, 'name', 'Nazwa'),
+  name: (p, l) => [local(p, l, 'name', 'Nazwa'), pop && !view.slug && even()],
   line: (p, l) => local(p, l, 'line', 'Opis', true), kind: (p, l) => local(p, l, 'kind', 'Rodzaj'), status: (p, l) => local(p, l, 'status', 'Stan'), role: (p, l) => local(p, l, 'role', 'Twoja rola'), brush: (p, l) => local(p, l, 'brush', 'Odręczny dopisek'),
   stack: (p) => field('Technologie, po przecinku (pierwsza jest na karcie)', () => p.stack.join(', '), (v) => { p.stack = v.split(',').map((s) => s.trim()).filter(Boolean); }),
   title: (p, l) => field('Tytuł na okładce, każda linia osobno', () => (p[l].title ?? []).join('\n'), (v) => { const t = v.split('\n').map((s) => s.trim()).filter(Boolean); if (t.length) p[l].title = t; else delete p[l].title; }, { area: true, lang: l, path: `project:${p.slug}:title` }),
@@ -340,6 +347,7 @@ function textsForm() {
   const l = view.lang, s = data.site[l];
   return [
     el('div', { className: 'tools' }, el('h2', { textContent: 'Teksty strony' }), langs(l, setLang)),
+    el('h3', { textContent: 'Tytuły projektów i działów' }), even(), el('h3', { textContent: 'Napisy' }),
     ['tagline', 'bar', 'intro', 'browse', 'mods', 'games', 'toolsTitle', 'contactTitle', 'title'].map((key) => siteText(l, key)),
     el('h3', { textContent: 'Slajdy na górze strony' }), slides(),
     el('h3', { textContent: 'Stopka' }), [0, 1, 2].map((i) => el('div', { className: 'item' }, rows(l, i))),

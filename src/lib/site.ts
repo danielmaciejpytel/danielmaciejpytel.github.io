@@ -30,6 +30,8 @@ export const date = (iso: string, lang: Lang) => new Intl.DateTimeFormat(lang ==
 export const number = (n: number, lang: Lang) => new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
 
 export const links = siteData.links;
+/** One size and one line for all titles, unless turned off in the editor */
+export const evenTitles = (siteData as { evenTitles?: boolean }).evenTitles !== false || undefined;
 
 // Marks for the editor: what a click opens (pick), which text it is (edit, live) and which picture (named)
 export const version = sum(JSON.stringify(projectsData) + JSON.stringify(siteData));

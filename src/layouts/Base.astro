@@ -4,7 +4,7 @@ import '@fontsource/caveat-brush/latin-400.css';
 import '@fontsource/caveat-brush/latin-ext-400.css';
 import '../styles.css';
 import { getImage } from 'astro:assets';
-import { fetched, date, edit, image, links, live, pick, ui, version, url, type Lang } from '../lib/site';
+import { date, edit, evenTitles, fetched, image, links, live, pick, ui, version, url, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; title: string; description: string; path?: string; cover?: string; head?: 'home' | 'sub' }
 const { lang, title, description, path = '', cover = 'cover_raven.jpg', head } = Astro.props;
@@ -14,7 +14,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 const og = await getImage({ src: image(cover), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 ---
 <!doctype html>
-<html lang={lang} data-version={version}>
+<html lang={lang} data-version={version} data-even={evenTitles}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,8 +62,10 @@ const og = await getImage({ src: image(cover), width: 1200, height: 630, fit: 'c
       </div>
     </footer>
     <script>
+      import { even } from '../lib/even';
       import { snow } from '../lib/snow';
       import { door } from '../lib/door';
+      even();
       snow();
       door();
     </script>

@@ -19,7 +19,7 @@ h1,h2,h3,.bar,.foot-name{font-weight:900;font-stretch:125%;text-transform:upperc
 .tag{font-weight:650;font-stretch:78%;text-transform:uppercase;letter-spacing:.13em;font-size:14px;line-height:1.3}
 .lead{font-size:18px;line-height:1.55;color:var(--dim)}
 .block{padding-top:clamp(64px,8vw,112px)}
-.mark{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.2vw,30px);letter-spacing:0;margin-bottom:26px}
+.mark{display:flex;align-items:center;gap:14px;font-size:calc(clamp(22px,2.2vw,30px)*var(--size-mark,1));white-space:var(--line-mark,normal);letter-spacing:0;margin-bottom:26px}
 .mark::before{content:"";width:13px;height:26px;background:var(--orange);transform:skewX(-10deg)}
 .btn{position:relative;display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;border:2px solid var(--orange);background:var(--orange);color:var(--bg);font-size:15px;font-weight:850;font-stretch:115%;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s}
 .btn.line{background:none;color:var(--orange)}
@@ -47,7 +47,7 @@ h1,h2,h3,.bar,.foot-name{font-weight:900;font-stretch:125%;text-transform:upperc
 .slide.on img{transform:none}
 .slide a{position:absolute;z-index:2;left:max(24px,(100vw - 1240px)/2);bottom:84px;max-width:calc(100% - 48px);padding:14px 22px 14px 18px;background:#141312e0;border-left:6px solid var(--orange);text-decoration:none;display:grid;gap:5px}
 .slide .tag{color:var(--orange)}
-.slide b{font-size:clamp(20px,1.9vw,28px);font-weight:900;font-stretch:125%;line-height:1.05}
+.slide b{font-size:calc(clamp(20px,1.9vw,28px)*var(--size-slide,1));white-space:var(--line-slide,normal);font-weight:900;font-stretch:125%;line-height:1.05}
 .slide a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .slide .kind::first-letter{text-transform:uppercase}
 .slide span{display:block}
@@ -95,16 +95,23 @@ h1,h2,h3,.bar,.foot-name{font-weight:900;font-stretch:125%;text-transform:upperc
 .card:hover .cover>img,.card:hover .art{transform:scale(1.04)}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 95% at 100% 72%,var(--shade) 12%,transparent);opacity:.82}
 .title{position:absolute;z-index:1;right:0;bottom:9cqi;display:grid;justify-items:end;color:#fff}
-.title b{padding-right:4.5cqi;font-size:9.6cqi;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;text-align:left;text-shadow:0 .4cqi 3cqi var(--shade)}
+.title b{padding-right:4.5cqi;font-size:calc(9.6cqi*var(--size-cover,1));white-space:var(--line-cover,normal);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;text-align:left;text-shadow:0 .4cqi 3cqi var(--shade)}
 .title b span{display:block}
 .title .brush{font-size:6.2cqi;font-style:normal;margin:-1.6cqi 4cqi 1.4cqi 0;transform:rotate(-3deg);color:#ffd2ae;text-shadow:0 0 1.2cqi var(--shade),0 0 .5cqi var(--shade),0 .3cqi 1cqi var(--shade)}
 .title p{min-width:46cqi;background:var(--orange);color:var(--bg);font-weight:850;font-stretch:112%;font-size:max(11.5px,3.2cqi);line-height:1.2;text-transform:uppercase;padding:1.7cqi 4.5cqi}
 .card-text{flex:1;background:var(--panel);transition:background .2s;padding:20px 22px 24px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;color:var(--dim)}
 .card-head{display:flex;align-items:start;justify-content:space-between;gap:12px;color:var(--ink)}
-.card h3{font-size:18px;line-height:1.2;letter-spacing:0;font-stretch:115%}
+.card h3{font-size:calc(18px*var(--size-card,1));white-space:var(--line-card,normal);line-height:1.2;letter-spacing:0;font-stretch:115%}
 .chip{flex:none;background:var(--orange);color:var(--bg);font-weight:750;font-stretch:82%;font-size:15px;line-height:1.2;padding:3px 9px}
 .state{color:var(--ink);font-size:13px;margin-top:4px}
 .state::before{content:"";display:inline-block;width:6px;height:11px;margin-right:10px;background:var(--orange);transform:skewX(-14deg)}
+/* titles in one line: the whole width is theirs, the technology goes down next to the status */
+[data-even] .card-text{grid-template-columns:minmax(0,1fr) auto}
+[data-even] .card-head{display:contents}
+[data-even] .card h3{color:var(--ink)}
+[data-even] .card-text>p:not(.state),[data-even] .card h3{grid-column:1/-1}
+[data-even] .state{grid-area:3/1;align-self:center}
+[data-even] .chip{grid-area:3/2;align-self:center}
 .art-logo{display:grid;place-items:center;padding:12% 8% 8% calc(var(--cut) + 4%)}
 
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px 32px;padding-top:44px}

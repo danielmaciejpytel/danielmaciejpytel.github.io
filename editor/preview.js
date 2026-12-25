@@ -124,6 +124,7 @@ export function apply(doc, data, lang, pictureUrl) {
   }
 
   /* both */
+  doc.documentElement.toggleAttribute('data-even', data.site.evenTitles !== false);
   for (const img of all('[data-edit*=":logo"] img[data-name],.art-logo img[data-name]')) setPicture(img, data.projects.find((q) => q.group === 'featured').logo);
   const snow = doc.querySelector('.snow-switch');
   if (snow) { const { snowOn, snowOff } = data.site[lang], on = snow.textContent && snow.textContent === snow.dataset.on; Object.assign(snow.dataset, { on: snowOff, off: snowOn }); if (snow.textContent) snow.textContent = on ? snowOff : snowOn; }
