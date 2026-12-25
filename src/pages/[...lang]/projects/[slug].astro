@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import Card from '../../../components/Card.astro';
+import Compare from '../../../components/Compare.astro';
+import { date, edit, editor, image, languages, links, named, number, pick, projects, statsOf, ui, url, type Lang, type Project } from '../../../lib/site';
+
+export const getStaticPaths = () =>
+  languages.flatMap(({ params, props }) => projects.map((p, i) => ({ params: { ...params, slug: p.slug }, props: { ...props, p, i } })));
+const { lang, p, i } = Astro.props as { lang: Lang; p: Project; i: number };
+const next = [...projects.slice(i + 1), ...projects.slice(0, i)].filter((q) => q.title || q.cover).slice(0, 3);
+const t = ui[lang];
+const x = p[lang];
+const mark = editor(p);
+const s = statsOf(p);
+const small = p.slug === 'burnitmeter';
+const facts: [string, string | undefined, string, string?][] = [
+  [t.role_, x.role, 'role_', 'role'], [t.status, x.status, 'status', 'status'], [t.stack, p.stack.join(', '), 'stack', 'stack'],
+  [t.version, p.releaseNote ? undefined : s.version?.replace(/^v/, ''), 'version'],
+  [t.downloads, s.downloads ? number(s.downloads, lang) : undefined, 'downloads'], [t.updated, s.updated && date(s.updated, lang), 'updated']
+];
+---
+<Base lang={lang} title={`${p.name} | Daniel Pytel`} description={x.line} path={`projects/${p.slug}/`} cover={p.cover} head="sub">
+  <article>
+    <section class="hero sub">
+      <div class="hero-pic" {...(p.group === 'featured' ? mark.pick('logo') : mark.pick('cover'))}>{p.cover ? <Image {...named(p.cover)} src={image(p.cover)} alt="" widths={[640, 1000, 1240]} sizes="(max-width:960px) 100vw, 56vw" loading="eager" fetchpriority="high" /> : <Art slug={p.slug} logo={p.logo} />}<canvas class="fall" aria-hidden="true"></canvas></div>
+      <div class="hero-text">
+        <h1 class:list={{ long: p.name.length > 16 }} {...mark.edit('name')}>{p.name}</h1>
+        <p class="bar" {...mark.edit('kind')}>{x.kind}</p>
+        <p class="intro" {...mark.edit('line')}>{x.line}</p>
+        <p class="row">
+          {s.release && <a class="btn" href={s.release} {...edit(p.releaseNote ? 'site:oldBuild' : 'site:download')}>{p.releaseNote ? t.oldBuild : t.download}</a>}
+          {p.nexus && <a class="btn line" href={`https://www.nexusmods.com/cyberpunk2077/mods/${p.nexus}`} {...edit('site:nexus')}>{t.nexus}</a>}
+          {p.repo && <a class:list={['btn', { line: s.release }]} href={`${links.github}/${p.repo}`} {...pick('site:repo', `project:${p.slug}:repo`)}>{t.repo}</a>}
+        </p>
+      </div>
+    </section>
+    <dl class="wrap facts">{facts.filter(([, v]) => v).map(([k, v, label, key]) => <div><dt class="tag" {...edit(`site:${label}`)}>{k}</dt><dd {...(key === 'stack' ? mark.pick(key) : key ? mark.edit(key) : {})}>{v}</dd></div>)}</dl>
+    {p.anims && <section class="wrap block"><h2 class="mark" {...edit('site:compare')}>{t.compare}</h2><Compare lang={lang} /></section>}
+    {p.shots && (
+      <section class="wrap block">
+        <h2 class="hide">{t.shots}</h2>
+        <div class:list={['shots', { small: small, one: p.shots.length === 1 }]} {...mark.pick('shots')}>
+          {p.shots.map((n, i) => <Image {...named(n)} src={image(n)} alt={`${p.name}: ${x.kind}, ${i + 1}/${p.shots!.length}`} widths={small ? [568] : [640, 1200, 1920]} sizes={i === 0 ? '(max-width:1240px) 92vw, 1160px' : '(max-width:760px) 92vw, 580px'} />)}
+        </div>
+      </section>
+    )}
+    <section class="wrap block">
+      <h2 class="mark" {...edit('site:features')}>{t.features}</h2>
+      <dl class="points">{x.features.map(([k, v], i) => <div {...mark.pick(`features.${i}`)}><dt {...mark.live(`features.${i}.0`)}>{k}</dt><dd {...mark.live(`features.${i}.1`)}>{v}</dd></div>)}</dl>
+    </section>
+    <nav class="wrap block" aria-label={t.next}><h2 class="mark" {...edit('site:next')}>{t.next}</h2><div class="grid">{next.map((q) => <Card p={q} lang={lang} />)}</div></nav>
+  </article>
+</Base>

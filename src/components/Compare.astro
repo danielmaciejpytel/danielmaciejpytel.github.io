@@ -1,0 +1,33 @@
+---
+import { edit, live, pick, ui, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="compare" data-compare>
+  <div class="compare-tabs" role="group" aria-label={t.compare}>
+    {t.anims.map(([id, label], i) => <button type="button" data-anim={id} aria-pressed={i === 0 ? 'true' : 'false'} {...pick(`site:anims.${i}.1`)} {...live(`site:anims.${i}.1`)}>{label}</button>)}
+  </div>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/anim/utpp_movement_still.webp" />
+    <img src="/anim/utpp_movement.webp" width="720" height="405" loading="lazy" alt={`${t.anims[0][1]}. ${t.compareText}`} />
+  </picture>
+  <p {...edit('site:compareText')}>{t.compareText}</p>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-compare]')) {
+    const img = box.querySelector('img')!;
+    const caption = box.querySelector('p')!.textContent;
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('button')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        // With reduced motion the page starts on a still frame. A click asks for the animation
+        box.querySelector('source')?.remove();
+        img.loading = 'eager';
+        img.src = `/anim/utpp_${button.dataset.anim}.webp`;
+        img.alt = `${button.textContent}. ${caption}`;
+      });
+    }
+  }
+</script>

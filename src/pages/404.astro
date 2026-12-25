@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../lib/site';
+---
+<Base lang="en" title="404: Daniel Pytel" description={ui.en.lost}>
+  <section class="wrap lost">
+    <h1>{ui.en.lost}</h1>
+    <p lang="pl">{ui.pl.lost}.</p>
+    <p class="row"><a class="btn" href="/">{ui.en.back}</a><a class="btn line" href="/pl/" lang="pl">{ui.pl.back}</a></p>
+  </section>
+</Base>

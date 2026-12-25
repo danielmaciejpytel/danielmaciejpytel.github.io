@@ -1,0 +1,664 @@
+[
+  {
+    "slug": "utpp",
+    "repo": "uttp",
+    "nexus": 35614,
+    "group": "featured",
+    "name": "Ultimate Third Person Project",
+    "logo": "utpp_logo.png",
+    "anims": true,
+    "stack": [
+      "C++",
+      "RED4ext",
+      "redscript"
+    ],
+    "en": {
+      "kind": "Cyberpunk 2077 mod",
+      "role": "Solo project",
+      "status": "In development",
+      "line": "A third-person gameplay and animation framework for Cyberpunk 2077: Motion Matching locomotion, camera coordination, aiming and combat.",
+      "features": [
+        [
+          "Motion Matching",
+          "Locomotion picked frame by frame from a large animation database."
+        ],
+        [
+          "Body rotation",
+          "V turns naturally with the camera and the movement direction."
+        ],
+        [
+          "Foot placement",
+          "Foot locking, with options for stride matching and uneven ground."
+        ],
+        [
+          "Melee",
+          "Fists, blades and blunt weapons in third person, built from the game's own combat animations."
+        ],
+        [
+          "Vehicles",
+          "Third-person entering and leaving of cars and motorcycles."
+        ],
+        [
+          "Shoulder swap",
+          "One key on keyboard and controller, assignable in Mod Settings."
+        ]
+      ]
+    },
+    "pl": {
+      "kind": "mod do Cyberpunk 2077",
+      "role": "Projekt solo",
+      "status": "W rozwoju",
+      "line": "System rozgrywki i animacji z trzeciej osoby do Cyberpunk 2077: ruch oparty na Motion Matching, współpraca kamery, celowanie i walka.",
+      "features": [
+        [
+          "Motion Matching",
+          "Ruch dobierany klatka po klatce z dużej bazy animacji."
+        ],
+        [
+          "Obrót ciała",
+          "V naturalnie obraca się za kamerą i kierunkiem ruchu."
+        ],
+        [
+          "Stawianie stóp",
+          "Blokowanie stóp, z opcją dopasowania kroku i nierównego terenu."
+        ],
+        [
+          "Walka wręcz",
+          "Pięści, ostrza i broń obuchowa z trzeciej osoby, zbudowane z animacji walki z gry."
+        ],
+        [
+          "Pojazdy",
+          "Wsiadanie i wysiadanie z samochodów i motocykli z trzeciej osoby."
+        ],
+        [
+          "Zmiana ramienia",
+          "Jeden klawisz na klawiaturze i padzie, do ustawienia w Mod Settings."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "erling",
+    "repo": "erling",
+    "group": "game",
+    "name": "Erling",
+    "logo": "erling_logo.png",
+    "shots": [
+      "erling_gameplay.png",
+      "erling_creator.png"
+    ],
+    "stack": [
+      "Unreal Engine 5.9",
+      "C++",
+      "UMG"
+    ],
+    "en": {
+      "kind": "Football playground",
+      "role": "Solo project",
+      "status": "Portfolio prototype",
+      "line": "A stylized football playground and modular character creator, with physics-based ball interactions, custom animation and layered facial expressions.",
+      "features": [
+        [
+          "Foot-aware dribbling",
+          "The ball reacts to the positions of the left and right foot instead of following a fixed point."
+        ],
+        [
+          "Physics-based ball",
+          "Charged shots, ground passes, goal detection and net collision."
+        ],
+        [
+          "Custom animation runtime",
+          "17 clips cover locomotion, kicks, jumps, slides and celebrations."
+        ],
+        [
+          "Three cameras",
+          "Free, Player and Pitch, with camera-relative movement."
+        ]
+      ],
+      "brush": "dribble, shoot, score"
+    },
+    "pl": {
+      "kind": "piłkarski plac zabaw",
+      "role": "Projekt solo",
+      "status": "Prototyp do portfolio",
+      "line": "Stylizowany piłkarski plac zabaw i modułowy kreator postaci, z fizyką piłki, własnymi animacjami i warstwową mimiką.",
+      "features": [
+        [
+          "Drybling zależny od stóp",
+          "Piłka reaguje na pozycję lewej i prawej stopy, zamiast podążać za stałym punktem."
+        ],
+        [
+          "Fizyka piłki",
+          "Strzały z ładowaniem, podania po ziemi, wykrywanie goli i kolizje z siatką."
+        ],
+        [
+          "Własny system animacji",
+          "17 klipów: ruch, kopnięcia, skoki, wślizgi i celebracje."
+        ],
+        [
+          "Trzy kamery",
+          "Swobodna, za zawodnikiem i boiskowa."
+        ]
+      ],
+      "brush": "drybling, strzał, gol"
+    },
+    "cover": "cover_erling.jpg",
+    "title": [
+      "Erling"
+    ],
+    "shade": "#123018"
+  },
+  {
+    "slug": "project-two",
+    "repo": "project-two",
+    "group": "game",
+    "name": "Project Two: Red vs Blue",
+    "shots": [
+      "project_two_gameplay.png",
+      "project_two_menu.png"
+    ],
+    "stack": [
+      "Unity 6",
+      "C#"
+    ],
+    "en": {
+      "kind": "Turn-based tactics",
+      "role": "Artist in 2021, solo developer now",
+      "status": "Released",
+      "line": "A tactics duel on an isometric board, for two players on one screen or against the computer.",
+      "features": [
+        [
+          "Draft",
+          "Players pick their Doppelgangers in pairs before the battle."
+        ],
+        [
+          "A board that matters",
+          "Tiles heal, damage, give cover, slow units down or extend their range."
+        ],
+        [
+          "Play solo",
+          "Three difficulty levels against the computer."
+        ],
+        [
+          "Origin",
+          "Started by Team 13 at Game Dev School in 2021. All later updates are mine."
+        ]
+      ],
+      "brush": "red versus blue"
+    },
+    "pl": {
+      "kind": "taktyka turowa",
+      "role": "Grafik w 2021, teraz projekt solo",
+      "status": "Wydane",
+      "line": "Pojedynek taktyczny na izometrycznej planszy, dla dwóch graczy przy jednym ekranie albo przeciwko komputerowi.",
+      "features": [
+        [
+          "Wybór drużyny",
+          "Przed bitwą gracze na zmianę wybierają Doppelgangery."
+        ],
+        [
+          "Plansza ma znaczenie",
+          "Pola leczą, ranią, dają osłonę, spowalniają albo zwiększają zasięg."
+        ],
+        [
+          "Gra solo",
+          "Trzy poziomy trudności komputera."
+        ],
+        [
+          "Początek",
+          "Projekt zaczął Team 13 w Game Dev School w 2021. Wszystkie późniejsze zmiany są moje."
+        ]
+      ],
+      "brush": "czerwoni na niebieskich"
+    },
+    "cover": "cover_project_two.jpg",
+    "title": [
+      "Project",
+      "Two"
+    ],
+    "shade": "#1a1a1c"
+  },
+  {
+    "slug": "raven",
+    "repo": "raven",
+    "group": "game",
+    "name": "Raven: Skull Island",
+    "releaseNote": true,
+    "logo": "raven_logo.png",
+    "shots": [
+      "raven_1.png",
+      "raven_2.png",
+      "raven_3.png"
+    ],
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP"
+    ],
+    "en": {
+      "kind": "Pirate adventure",
+      "role": "Lead Artist in 2021, solo developer now",
+      "status": "In development",
+      "line": "A third-person action-adventure on a cursed pirate island. It began as a six-person graduation project at Game Dev School, and I now continue it on my own.",
+      "features": [
+        [
+          "Exploration",
+          "A shipwrecked pirate, bound to an island haunted by the skulls of dead pirates."
+        ],
+        [
+          "Combat and puzzles",
+          "Pistol aiming, abilities and obstacles on the way off the island."
+        ],
+        [
+          "Modernization",
+          "Gameplay fixes and visual improvements on a current Unity version."
+        ],
+        [
+          "The 2021 build",
+          "The original team submission is preserved as a download."
+        ]
+      ],
+      "brush": "a cursed island"
+    },
+    "pl": {
+      "kind": "piracka przygoda",
+      "role": "Lead Artist w 2021, teraz projekt solo",
+      "status": "W rozwoju",
+      "line": "Przygodowa gra akcji z trzeciej osoby na przeklętej pirackiej wyspie. Zaczęła się jako dyplom sześcioosobowego zespołu w Game Dev School, teraz rozwijam ją samodzielnie.",
+      "features": [
+        [
+          "Eksploracja",
+          "Piratka po katastrofie statku, związana z wyspą nawiedzaną przez czaszki piratów."
+        ],
+        [
+          "Walka i zagadki",
+          "Celowanie z pistoletu, umiejętności i przeszkody na drodze ucieczki."
+        ],
+        [
+          "Modernizacja",
+          "Poprawki rozgrywki i grafiki na aktualnej wersji Unity."
+        ],
+        [
+          "Wersja z 2021",
+          "Oryginalna praca zespołu jest zachowana do pobrania."
+        ]
+      ],
+      "brush": "przeklęta wyspa"
+    },
+    "cover": "cover_raven.jpg",
+    "title": [
+      "Raven"
+    ],
+    "shade": "#04120f"
+  },
+  {
+    "slug": "knife-walker",
+    "repo": "knife-walker",
+    "group": "game",
+    "name": "Knife Walker",
+    "shots": [
+      "knife_walker_street.png",
+      "knife_walker_scene.png"
+    ],
+    "stack": [
+      "Unity 6",
+      "Adventure Creator"
+    ],
+    "en": {
+      "kind": "Point-and-click",
+      "role": "Solo project",
+      "status": "Early demo",
+      "line": "A short cyber-noir adventure in pixel art, inspired by Blade Runner and classic detective stories.",
+      "features": [
+        [
+          "The case",
+          "Ryan has lost three fusion engine parts and has to find them to rebuild his car."
+        ],
+        [
+          "Pixel art",
+          "A city street, a rooftop and a neon pharmacy that is always closed."
+        ]
+      ],
+      "brush": "cyber-noir in pixels"
+    },
+    "pl": {
+      "kind": "point-and-click",
+      "role": "Projekt solo",
+      "status": "Wczesne demo",
+      "line": "Krótka przygoda cyber-noir w pixel arcie, inspirowana Blade Runnerem i klasycznymi kryminałami.",
+      "features": [
+        [
+          "Sprawa",
+          "Ryan zgubił trzy części silnika fuzyjnego i musi je znaleźć, żeby złożyć swój samochód."
+        ],
+        [
+          "Pixel art",
+          "Ulica, dach i neonowa apteka, która zawsze jest zamknięta."
+        ]
+      ],
+      "brush": "cyber-noir w pikselach"
+    },
+    "cover": "cover_knife_walker.jpg",
+    "title": [
+      "Knife",
+      "Walker"
+    ],
+    "shade": "#0d0d18"
+  },
+  {
+    "slug": "bro-bots",
+    "repo": "bro-bots",
+    "group": "game",
+    "name": "BroBots",
+    "shots": [
+      "bro_bots.jpg"
+    ],
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP"
+    ],
+    "en": {
+      "kind": "Arena action",
+      "role": "Jam team in 2021, solo developer now",
+      "status": "In development",
+      "line": "Smash enemy robots into saws, lasers and lava. Started at GMTK Game Jam 2021 and now being finished.",
+      "features": [
+        [
+          "Scrap",
+          "It is your health, your weapon upgrades and the price of dying."
+        ],
+        [
+          "Physics combat",
+          "Area attacks knock enemies back, and the arena does the rest."
+        ],
+        [
+          "Robot assembly",
+          "Collect legs, torso and hand to rebuild your robot."
+        ]
+      ],
+      "brush": "saws, lasers and lava"
+    },
+    "pl": {
+      "kind": "akcja na arenie",
+      "role": "Zespół na game jamie w 2021, teraz projekt solo",
+      "status": "W rozwoju",
+      "line": "Wpychaj wrogie roboty w piły, lasery i lawę. Początek na GMTK Game Jam 2021, teraz projekt jest kończony.",
+      "features": [
+        [
+          "Złom",
+          "To zdrowie, ulepszenia broni i cena śmierci."
+        ],
+        [
+          "Walka oparta na fizyce",
+          "Ataki odrzucają wrogów, a resztę robi arena."
+        ],
+        [
+          "Składanie robota",
+          "Zbierz nogi, tułów i rękę, żeby odbudować robota."
+        ]
+      ],
+      "brush": "piły, lasery i lawa"
+    },
+    "cover": "cover_bro_bots.jpg",
+    "title": [
+      "Bro",
+      "Bots"
+    ],
+    "shade": "#120d0c"
+  },
+  {
+    "slug": "moon-patrol-remake",
+    "repo": "moon-patrol-remake",
+    "group": "game",
+    "name": "Moon Patrol Remake",
+    "shots": [
+      "moon.png"
+    ],
+    "stack": [
+      "Unity 6",
+      "C#"
+    ],
+    "en": {
+      "kind": "2D arcade",
+      "role": "Lead graphic designer in 2021, solo developer now",
+      "status": "Source only",
+      "line": "A student remake of the 1982 arcade game, since extended to the full A to Z course.",
+      "features": [
+        [
+          "Five stages",
+          "Jump over craters, avoid mines and shoot UFOs in two directions."
+        ],
+        [
+          "Since 2021",
+          "Bosses, power-ups, a garage, lives, checkpoints and high scores."
+        ]
+      ],
+      "brush": "all the way from A to Z"
+    },
+    "pl": {
+      "kind": "zręcznościowa 2D",
+      "role": "Główny grafik w 2021, teraz projekt solo",
+      "status": "Tylko kod źródłowy",
+      "line": "Szkolny remake gry arcade z 1982 roku, rozbudowany do pełnej trasy od A do Z.",
+      "features": [
+        [
+          "Pięć etapów",
+          "Przeskakuj kratery, omijaj miny i strzelaj do UFO w dwóch kierunkach."
+        ],
+        [
+          "Od 2021",
+          "Bossowie, wzmocnienia, garaż, życia, punkty kontrolne i rekordy."
+        ]
+      ],
+      "brush": "cała trasa od A do Z"
+    },
+    "cover": "cover_moon_patrol.jpg",
+    "title": [
+      "Moon",
+      "Patrol"
+    ],
+    "shade": "#071312"
+  },
+  {
+    "slug": "cyber-chase",
+    "repo": "cyber-chase",
+    "group": "game",
+    "name": "Cyber-Chase",
+    "shots": [
+      "cyber_chase.jpg"
+    ],
+    "stack": [
+      "Unity 6",
+      "C#"
+    ],
+    "en": {
+      "kind": "Arcade chase",
+      "role": "Solo project",
+      "status": "Preserved archive",
+      "line": "Outrun the police through neon-lit streets. My first solo game, from 2018.",
+      "features": [
+        [
+          "Retro style",
+          "Synthwave, vaporwave and 80s VHS."
+        ],
+        [
+          "Kept alive",
+          "The original gameplay, running on a modern Unity version."
+        ]
+      ],
+      "brush": "outrun the police"
+    },
+    "pl": {
+      "kind": "zręcznościowy pościg",
+      "role": "Projekt solo",
+      "status": "Zachowane archiwum",
+      "line": "Ucieknij policji neonowymi ulicami. Moja pierwsza samodzielna gra, z 2018 roku.",
+      "features": [
+        [
+          "Styl retro",
+          "Synthwave, vaporwave i VHS z lat 80."
+        ],
+        [
+          "Wciąż działa",
+          "Oryginalna rozgrywka na współczesnej wersji Unity."
+        ]
+      ],
+      "brush": "ucieknij policji"
+    },
+    "cover": "cover_cyber_chase.jpg",
+    "title": [
+      "Cyber",
+      "Chase"
+    ],
+    "shade": "#14021f"
+  },
+  {
+    "slug": "burnitmeter",
+    "repo": "burnitmeter",
+    "group": "tool",
+    "name": "Burnitmeter",
+    "shots": [
+      "burnit_menu.png"
+    ],
+    "stack": [
+      "Rust",
+      "Win32"
+    ],
+    "en": {
+      "kind": "Windows app",
+      "role": "Solo project",
+      "status": "Released",
+      "line": "Shows how much of your Claude and Codex plans is left, next to the clock.",
+      "features": [
+        [
+          "Two bars",
+          "Claude on the left, Codex on the right. Gray means no current data."
+        ],
+        [
+          "Menu",
+          "Every limit with its reset time. The interface is in Polish."
+        ]
+      ],
+      "brush": "how much is left"
+    },
+    "pl": {
+      "kind": "aplikacja Windows",
+      "role": "Projekt solo",
+      "status": "Wydane",
+      "line": "Pokazuje obok zegara, ile zostało z planów Claude i Codex.",
+      "features": [
+        [
+          "Dwa paski",
+          "Claude po lewej, Codex po prawej. Szary oznacza brak aktualnych danych."
+        ],
+        [
+          "Menu",
+          "Każdy limit z godziną odnowienia."
+        ]
+      ],
+      "brush": "ile jeszcze zostało"
+    },
+    "title": [
+      "Burnit",
+      "meter"
+    ],
+    "shade": "#0c201b"
+  },
+  {
+    "slug": "gamedev-systems-guide",
+    "repo": "gamedev-systems-guide",
+    "group": "tool",
+    "name": "GameDev Systems Guide",
+    "stack": [
+      "Python"
+    ],
+    "en": {
+      "kind": "Written guide",
+      "role": "Author",
+      "status": "Available",
+      "line": "Engine-independent tutorials on cameras, animation, locomotion, ground contact and scene transitions.",
+      "features": [
+        [
+          "Problem first",
+          "Each tutorial has a problem, an approach and an in-game check."
+        ],
+        [
+          "Runnable examples",
+          "Written with the Python standard library only."
+        ]
+      ],
+      "brush": "start with the problem"
+    },
+    "pl": {
+      "kind": "poradnik",
+      "role": "Autor",
+      "status": "Dostępny",
+      "line": "Poradniki niezależne od silnika: kamery, animacja, ruch, kontakt z podłożem i przejścia między scenami.",
+      "features": [
+        [
+          "Najpierw problem",
+          "Każdy poradnik ma problem, rozwiązanie i sposób sprawdzenia w grze."
+        ],
+        [
+          "Działające przykłady",
+          "Napisane w samej bibliotece standardowej Pythona. Treść jest po angielsku."
+        ]
+      ],
+      "brush": "najpierw problem"
+    },
+    "title": [
+      "GameDev",
+      "Guide"
+    ],
+    "shade": "#1c1022"
+  },
+  {
+    "slug": "jev-lanepilot",
+    "repo": "jev-lanepilot",
+    "group": "tool",
+    "name": "Jev LanePilot",
+    "stack": [
+      "Node.js"
+    ],
+    "en": {
+      "kind": "Developer tool",
+      "role": "Solo project",
+      "status": "Version 0.1.0",
+      "line": "Asks TypeSafe Jev which worker fits a coding task in Codex or Claude Code.",
+      "features": [
+        [
+          "Explicit decisions",
+          "It separates a Jev answer, a local rule and a fallback after a failure."
+        ],
+        [
+          "No dependencies",
+          "Node.js built-ins only, with no automatic retries."
+        ]
+      ],
+      "brush": "who takes the task"
+    },
+    "pl": {
+      "kind": "narzędzie dla programistów",
+      "role": "Projekt solo",
+      "status": "Wersja 0.1.0",
+      "line": "Pyta TypeSafe Jev, który wykonawca pasuje do zadania w Codex albo Claude Code.",
+      "features": [
+        [
+          "Jawne decyzje",
+          "Rozróżnia odpowiedź Jev, lokalną regułę i wyjście awaryjne."
+        ],
+        [
+          "Bez zależności",
+          "Tylko wbudowane moduły Node.js, bez automatycznych powtórzeń."
+        ]
+      ],
+      "brush": "kto zrobi to zadanie"
+    },
+    "title": [
+      "Lane",
+      "Pilot"
+    ],
+    "shade": "#0b1426"
+  }
+]

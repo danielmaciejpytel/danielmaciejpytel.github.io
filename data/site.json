@@ -1,0 +1,185 @@
+{
+  "links": {
+    "github": "https://github.com/danielmaciejpytel",
+    "artstation": "https://www.artstation.com/danielmaciejpytel",
+    "linkedin": "https://www.linkedin.com/in/danielmaciejpytel/"
+  },
+  "slides": [
+    {
+      "slug": "raven",
+      "image": "cover_raven_hero.jpg"
+    },
+    {
+      "slug": "erling",
+      "image": "cover_erling_hero.jpg"
+    },
+    {
+      "slug": "knife-walker",
+      "image": "cover_knife_walker_hero.jpg"
+    },
+    {
+      "slug": "bro-bots",
+      "image": "cover_bro_bots_hero.jpg"
+    },
+    {
+      "slug": "cyber-chase",
+      "image": "cover_cyber_chase_hero.jpg"
+    }
+  ],
+  "en": {
+    "title": "Daniel Pytel: games, animation and mods",
+    "skip": "Skip to content",
+    "nav": "Main",
+    "projects": "Projects",
+    "tools": "Tools",
+    "contact": "Contact",
+    "other": "Polski",
+    "otherShort": "PL",
+    "role": "Game developer, digital artist and modder.",
+    "intro": "I make games and apps, art and mods. With the help of technology, I bring my creative ideas to life and share them with others.",
+    "reel": "Selected games",
+    "more": "See the project",
+    "browse": "See the games",
+    "tagline": "games, mods, apps",
+    "bar": "Game developer, digital artist, modder",
+    "games": "Games",
+    "mods": "Mods",
+    "mod": "Cyberpunk 2077 mod",
+    "site": "Site",
+    "elsewhere": "Elsewhere",
+    "toolsTitle": "Tools and writing",
+    "work": "What I work with",
+    "workRows": [
+      [
+        "Engines",
+        "Unity, Unreal Engine"
+      ],
+      [
+        "Code",
+        "C#, C++, redscript, Rust"
+      ],
+      [
+        "Art",
+        "Blender"
+      ],
+      [
+        "Focus",
+        "Gameplay, animation, modding, visual design"
+      ]
+    ],
+    "contactTitle": "Find me here",
+    "repo": "Code on GitHub",
+    "download": "Download",
+    "oldBuild": "Download the 2021 build",
+    "nexus": "Nexus Mods",
+    "role_": "Role",
+    "status": "Status",
+    "stack": "Built with",
+    "version": "Version",
+    "downloads": "Downloads on Nexus",
+    "updated": "Last change",
+    "features": "What is inside",
+    "shots": "Screenshots",
+    "compare": "See the difference",
+    "compareText": "The game’s animations on the left, the mod on the right.",
+    "anims": [
+      [
+        "movement",
+        "Movement"
+      ],
+      [
+        "aiming",
+        "Aiming"
+      ],
+      [
+        "fists",
+        "Fists"
+      ]
+    ],
+    "next": "More projects",
+    "all": "All projects",
+    "fetched": "Numbers from GitHub and Nexus Mods,",
+    "lost": "This page does not exist",
+    "back": "Go to the home page",
+    "snowOn": "Let it snow",
+    "snowOff": "Stop the snow"
+  },
+  "pl": {
+    "title": "Daniel Pytel: gry, animacja i mody",
+    "skip": "Przejdź do treści",
+    "nav": "Główna",
+    "projects": "Projekty",
+    "tools": "Narzędzia",
+    "contact": "Kontakt",
+    "other": "English",
+    "otherShort": "EN",
+    "role": "Twórca gier, grafik i modder.",
+    "intro": "Tworzę gry i aplikacje, grafikę i modyfikacje. Z pomocą technologii wcielam swoje kreatywne pomysły w życie i dzielę się nimi z innymi.",
+    "reel": "Wybrane gry",
+    "more": "Zobacz projekt",
+    "browse": "Zobacz gry",
+    "tagline": "gry, aplikacje, modyfikacje",
+    "bar": "Twórca gier, grafik, modder",
+    "games": "Gry",
+    "mods": "Modyfikacje",
+    "mod": "Mod do Cyberpunk 2077",
+    "site": "Strona",
+    "elsewhere": "Gdzie indziej",
+    "toolsTitle": "Narzędzia i poradniki",
+    "work": "Z czym pracuję",
+    "workRows": [
+      [
+        "Silniki",
+        "Unity, Unreal Engine"
+      ],
+      [
+        "Kod",
+        "C#, C++, redscript, Rust"
+      ],
+      [
+        "Grafika",
+        "Blender"
+      ],
+      [
+        "Specjalizacja",
+        "rozgrywka, animacja, mody, projektowanie wizualne"
+      ]
+    ],
+    "contactTitle": "Tu mnie znajdziesz",
+    "repo": "Kod na GitHubie",
+    "download": "Pobierz",
+    "oldBuild": "Pobierz wersję z 2021",
+    "nexus": "Nexus Mods",
+    "role_": "Rola",
+    "status": "Stan",
+    "stack": "Technologie",
+    "version": "Wersja",
+    "downloads": "Pobrania na Nexusie",
+    "updated": "Ostatnia zmiana",
+    "features": "Co jest w środku",
+    "shots": "Zrzuty ekranu",
+    "compare": "Zobacz różnicę",
+    "compareText": "Po lewej animacje z gry, po prawej mod.",
+    "anims": [
+      [
+        "movement",
+        "Ruch"
+      ],
+      [
+        "aiming",
+        "Celowanie"
+      ],
+      [
+        "fists",
+        "Pięści"
+      ]
+    ],
+    "next": "Kolejne projekty",
+    "all": "Wszystkie projekty",
+    "fetched": "Liczby z GitHuba i Nexus Mods,",
+    "lost": "Nie ma takiej strony",
+    "back": "Przejdź na stronę główną",
+    "snowOn": "Włącz padający śnieg",
+    "snowOff": "Zatrzymaj śnieg"
+  }
+}

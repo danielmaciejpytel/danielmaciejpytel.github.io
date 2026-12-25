@@ -1,0 +1,15 @@
+<header>
+  <h1>Edytor strony</h1>
+  <div class="set" id="views"><button type="button" data-set="view=page">Strona</button><button type="button" data-set="view=board">Projekty</button></div>
+  <select id="where" aria-label="Którą stronę pokazać"></select>
+  <span id="state" role="status">Wczytuję</span>
+  <div class="set" id="steps"><button id="undo" type="button" disabled aria-label="Cofnij"><span>Cofnij</span></button><button id="redo" type="button" disabled aria-label="Ponów"><span>Ponów</span></button></div>
+  <div class="set only-page" id="langs"><button type="button" data-set="lang=pl">Polski</button><button type="button" data-set="lang=en">English</button></div>
+  <div class="set only-page" id="devices"><button type="button" data-set="device=desk">Komputer</button><button type="button" data-set="device=phone">Telefon</button></div>
+  <button id="more" type="button" hidden>Więcej</button><button id="publish" class="main" type="button" hidden disabled>Opublikuj</button>
+</header>
+<div id="stage">
+  <div id="page"><iframe title="Twoja strona. Kliknij tekst lub zdjęcie, żeby je zmienić"></iframe><form id="pop" hidden autocomplete="off"></form></div>
+  <div id="board" hidden><div id="tiles"></div><form id="drawer" autocomplete="off"></form></div>
+</div>
+<dialog><form method="dialog"></form></dialog>

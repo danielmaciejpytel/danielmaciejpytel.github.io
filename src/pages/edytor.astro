@@ -1,0 +1,24 @@
+---
+// The editor on the site. Anyone can open this address, but only a key that can save to the repository gets further than the sign-in
+import '@fontsource-variable/archivo/wdth.css';
+import '../../editor/editor.css';
+import body from '../../editor/body.html?raw';
+const rules = ["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' blob: https://raw.githubusercontent.com", "connect-src 'self' https://api.github.com", "frame-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={rules} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Edytor strony</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Fragment set:html={body} />
+    <div id="login"></div>
+    <script>import '../../editor/online.js';</script>
+  </body>
+</html>

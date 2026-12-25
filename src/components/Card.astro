@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Art from './Art.astro';
+import { editor, image, named, url, type Lang, type Project } from '../lib/site';
+interface Props { p: Project; lang: Lang; big?: boolean }
+const { p, lang, big = false } = Astro.props;
+const x = p[lang];
+const mark = editor(p);
+---
+<a class:list={['card', { big }]} id={p.slug} href={url(lang, `projects/${p.slug}/`)}>
+  <div class="cover" style={`--shade:${p.shade}`} {...mark.pick('cover', 'title', 'brush', 'kind', 'shade')}>
+    {p.cover ? <Image {...named(p.cover)} src={image(p.cover)} alt="" widths={[480, 800, 1200]} sizes={big ? '(max-width:760px) 92vw, 610px' : '(max-width:760px) 92vw, 400px'} /> : <Art slug={p.slug} logo={p.logo} />}
+    <div class="title" aria-hidden="true">
+      <b {...mark.live('title', 'lines')}>{(p.title ?? [p.name]).map((w) => <span>{w}</span>)}</b>
+      <i class="brush" {...mark.live('brush')}>{x.brush}</i>
+      <p {...mark.live('kind')}>{x.kind}</p>
+    </div>
+  </div>
+  <div class="card-text">
+    <div class="card-head"><h3 {...mark.edit('name')}>{p.name}</h3><span class="chip" {...mark.pick('stack')}>{p.stack[0]}</span></div>
+    <p {...mark.edit('line')}>{x.line}</p>
+    <p class="tag state" {...mark.edit('status')}>{x.status}</p>
+  </div>
+</a>

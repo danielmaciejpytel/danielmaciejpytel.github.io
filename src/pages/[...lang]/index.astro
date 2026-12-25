@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Compare from '../../components/Compare.astro';
+import siteData from '../../../data/site.json';
+import { count, groups, wideCards } from '../../../editor/text.js';
+import { edit, editor, image, languages, links, named, number, pick, projects, statsOf, ui, url, type Lang } from '../../lib/site';
+
+export const getStaticPaths = () => languages;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const slides = siteData.slides.flatMap(({ slug, image: pic }) => projects.filter((p) => p.slug === slug).map((p) => ({ p, pic, mark: editor(p) })));
+const games = projects.filter((p) => p.group === 'game');
+const wide = wideCards(games.length);
+const tools = projects.filter((p) => p.group === 'tool');
+const utpp = projects.find((p) => p.group === 'featured')!;
+const mod = editor(utpp);
+const downloads = statsOf(utpp).downloads;
+---
+<Base lang={lang} title={t.title} description={t.intro} head="home">
+  <section class="hero">
+    <div class="hero-pic" role="group" aria-label={t.reel}>
+      {slides.map(({ p, pic, mark }, i) => (
+        <div class:list={['slide', { on: i === 0 }]} {...pick('site:slides')}>
+          <Image {...named(pic)} src={image(pic)} alt="" widths={[640, 960]} sizes="(max-width:960px) 100vw, 56vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+          <a href={url(lang, `projects/${p.slug}/`)} {...mark.pick('name', 'status', 'kind', 'stack')}><span class="tag" {...mark.live('status')}>{p[lang].status}</span><b {...mark.live('name')}>{p.name}</b><span class="kind">{p[lang].kind}, {p.stack[0]}</span></a>
+        </div>
+      ))}
+      <canvas class="fall" aria-hidden="true"></canvas>
+      <div class="dots">{slides.map(({ p }, i) => <button type="button" aria-label={p.name} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}</div>
+    </div>
+    <div class="hero-text">
+      <p class="tag counts">{groups.map((k) => <span>{count(projects, k, lang)}</span>)}</p>
+      <h1>Daniel<br />Pytel</h1>
+      <p class="brush" {...edit('site:tagline')}>{t.tagline}</p>
+      <p class="bar" {...edit('site:bar')}>{t.bar}</p>
+      <p class="intro" {...edit('site:intro', 'sentences')}>{t.intro.split(/(?<=\.) /).map((s) => <span>{s} </span>)}</p>
+      <p class="row"><a class="btn" href="#projects" {...edit('site:browse')}>{t.browse}</a><a class="btn line" href={links.github} {...pick('site:links.github')}>GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="mark" {...edit('site:mods')}>{t.mods}</h2>
+    <div class="mod">
+    <div class="mod-text">
+      <h3 {...mod.pick('logo', 'name')}><Image {...named(utpp.logo)} src={image(utpp.logo!)} alt={utpp.name} widths={[520, 1000]} sizes="(max-width:960px) 92vw, 500px" /></h3>
+      <p class="lead" {...mod.edit('line')}>{utpp[lang].line}</p>
+      {downloads && <p class="count" {...pick('site:downloads')}><b>{number(downloads, lang)}</b> {t.downloads.toLowerCase().replace('nexus', 'Nexus')}</p>}
+      <p class="row"><a class="btn" href={url(lang, 'projects/utpp/')} {...edit('site:more')}>{t.more}</a><a class="btn line" href={`https://www.nexusmods.com/cyberpunk2077/mods/${utpp.nexus}`} {...edit('site:nexus')}>{t.nexus}</a></p>
+    </div>
+    <Compare lang={lang} />
+    </div>
+  </section>
+
+  <section class="wrap block" id="projects">
+    <h2 class="mark" {...edit('site:games')}>{t.games}</h2>
+    <div class="grid">{games.map((p, i) => <Card p={p} lang={lang} big={i < wide} />)}</div>
+  </section>
+
+  <section class="wrap block" id="tools">
+    <h2 class="mark" {...edit('site:toolsTitle')}>{t.toolsTitle}</h2>
+    <div class="grid">{tools.map((p) => <Card p={p} lang={lang} />)}</div>
+  </section>
+</Base>
+<script>
+  // Slides change by themselves until someone points at them, focuses them or picks one
+  const box = document.querySelector<HTMLElement>('.hero-pic')!;
+  const slides = [...box.querySelectorAll('.slide')];
+  const dots = [...box.querySelectorAll('button')];
+  let now = 0;
+  const show = (n: number) => {
+    now = n;
+    slides.forEach((s, i) => s.classList.toggle('on', i === n));
+    dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === n)));
+  };
+  const timer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : setInterval(() => show((now + 1) % slides.length), 6000);
+  for (const type of ['pointerenter', 'focusin', 'pointerdown']) box.addEventListener(type, () => clearInterval(timer));
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+</script>

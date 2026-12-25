@@ -1,0 +1,40 @@
+---
+// Drawn covers for the projects without a game picture: subject on the left, room for the title on the right
+import { Image } from 'astro:assets';
+import { image, named } from '../lib/site';
+const { slug, logo = 'utpp_logo.png' } = Astro.props as { slug: string; logo?: string };
+const lanes = [-3, -2, -1, 0, 1, 2, 3, 4, 5];
+const box = { class: 'art', viewBox: '0 0 640 360', preserveAspectRatio: 'xMinYMid slice', 'aria-hidden': 'true' } as const;
+---
+{slug === 'burnitmeter' && (
+  <svg {...box}>
+    <rect width="640" height="360" fill="#1f4a3f" /><path d="M0 0H250L130 360H0Z" fill="#543526" /><path d="M430 0H520L400 360H310Z" fill="#285c4f" /><path d="M560 0H590L470 360H440Z" fill="#285c4f" />
+    <g transform="translate(134 172) rotate(-8) scale(.88)">
+      <rect x="-108" y="-100" width="232" height="232" rx="50" fill="#000" opacity=".3" />
+      <clipPath id="icon"><rect x="-116" y="-116" width="232" height="232" rx="50" /></clipPath>
+      <g clip-path="url(#icon)"><path d="M-116-116H0V116H-116Z" fill="#ffa574" /><path d="M-116-116H0V-52H-116Z" fill="#543526" /><path d="M0-116H116V116H0Z" fill="#5fdfbf" /><path d="M0-116H116V8H0Z" fill="#1f4a3f" /></g>
+      <rect x="-116" y="-116" width="232" height="232" rx="50" fill="none" stroke="#f4f1ec" stroke-width="7" />
+    </g>
+  </svg>
+)}
+{slug === 'gamedev-systems-guide' && (
+  <svg {...box}>
+    <rect width="640" height="360" fill="#46285a" /><path d="M0 262H640V360H0Z" fill="#341c44" />
+    <path d="M118 176 10 66A230 230 0 0 1 262 62Z" fill="#ed792f" opacity=".38" />
+    <path d="M10 66A230 230 0 0 1 262 62" fill="none" stroke="#ed792f" stroke-width="7" />
+    <path d="M118 176 262 62M118 176 10 66" stroke="#ffb27d" stroke-width="3" stroke-dasharray="9 9" />
+    <ellipse cx="126" cy="292" rx="76" ry="13" fill="#1d0f27" />
+    <rect x="78" y="124" width="80" height="168" rx="40" fill="#f4f1ec" /><path d="M118 124a40 40 0 0 1 40 40v88a40 40 0 0 1-40 40Z" fill="#cbb9d6" />
+    <g transform="translate(262 74) rotate(-36) scale(.74)"><rect x="-10" y="-28" width="88" height="56" rx="8" fill="#f4f1ec" /><path d="M-10-13-42-29V29L-10 13Z" fill="#cbb9d6" /><circle cx="18" cy="-44" r="19" fill="#ed792f" /><circle cx="56" cy="-44" r="19" fill="#ed792f" /></g>
+  </svg>
+)}
+{slug === 'jev-lanepilot' && (
+  <svg {...box}>
+    <rect width="640" height="360" fill="#28508a" /><circle cx="150" cy="112" r="66" fill="#ed792f" /><path d="M0 112H640V360H0Z" fill="#172c50" />
+    <path d="M141 112H159L228 360H72Z" fill="#ed792f" />
+    {lanes.map((n) => <path d={`M${150 + n * 18 - 9} 112 ${150 + n * 156 - 78} 360`} stroke="#5583c4" stroke-width="3" />)}
+    <path d="M190 176 236 284H144Z" fill="#0b1426" opacity=".35" transform="translate(-40 -8)" />
+    <path d="M150 144 200 252 150 230 100 252Z" fill="#f4f1ec" /><path d="M150 144 200 252 150 230Z" fill="#bccbe2" />
+  </svg>
+)}
+{slug === 'utpp' && <div class="art art-logo"><Image {...named(logo)} src={image(logo)} alt="" widths={[640, 1000]} sizes="(max-width:960px) 80vw, 560px" /></div>}

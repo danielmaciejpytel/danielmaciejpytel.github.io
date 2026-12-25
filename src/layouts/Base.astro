@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/caveat-brush/latin-400.css';
+import '@fontsource/caveat-brush/latin-ext-400.css';
+import '../styles.css';
+import { getImage } from 'astro:assets';
+import { fetched, date, edit, image, links, live, pick, ui, version, url, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; title: string; description: string; path?: string; cover?: string; head?: 'home' | 'sub' }
+const { lang, title, description, path = '', cover = 'cover_raven.jpg', head } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'pl' : 'en';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const og = await getImage({ src: image(cover), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+---
+<!doctype html>
+<html lang={lang} data-version={version}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ed792f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={abs(url(lang, path))} />
+    <link rel="alternate" hreflang="en" href={abs(url('en', path))} />
+    <link rel="alternate" hreflang="pl" href={abs(url('pl', path))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(url(lang, path))} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class:list={['nav wrap', head]}>
+      <a class="nav-name" href={url(lang)}>Daniel Pytel</a>
+      <nav aria-label={t.nav}>
+        <a href={`${url(lang)}#projects`} {...edit('site:projects')}>{t.projects}</a>
+        <a class="wide" href={`${url(lang)}#tools`} {...edit('site:tools')}>{t.tools}</a>
+        <a href="#contact" {...edit('site:contact')}>{t.contact}</a>
+        <a class="lang" href={url(other, path)} lang={other} hreflang={other} aria-label={t.other}>{t.otherShort}</a>
+      </nav>
+    </header>
+    <canvas class="fall" aria-hidden="true"></canvas>
+    <main id="main"><slot /></main>
+    <footer id="contact">
+      <div class="wrap foot">
+        <div><p class="foot-name">Daniel<br />Pytel</p><p class="brush" {...edit('site:tagline')}>{t.tagline}</p></div>
+        <dl>{t.workRows.slice(0, 3).map(([k, v], i) => <div {...pick(`site:workRows.${i}`)}><dt {...live(`site:workRows.${i}.0`)}>{k}</dt><dd {...live(`site:workRows.${i}.1`)}>{v}</dd></div>)}</dl>
+        <div>
+          <h2 {...edit('site:contactTitle')}>{t.contactTitle}</h2>
+          <ul>
+            <li><a href={links.github} {...pick('site:links.github')}>GitHub</a></li>
+            <li><a href={links.artstation} {...pick('site:links.artstation')}>ArtStation</a></li>
+            <li><a href={links.linkedin} {...pick('site:links.linkedin')}>LinkedIn</a></li>
+          </ul>
+        </div>
+        <p class="fine" {...pick('site:fetched')}>© {new Date().getFullYear()} Daniel Maciej Pytel.{fetched && <> <span {...live('site:fetched')}>{t.fetched}</span> {date(fetched, lang)}.</>}</p>
+        <button class="btn line snow-switch" type="button" hidden data-on={t.snowOff} data-off={t.snowOn} {...pick('site:snowOn', 'site:snowOff')}></button>
+      </div>
+    </footer>
+    <script>
+      import { snow } from '../lib/snow';
+      import { door } from '../lib/door';
+      snow();
+      door();
+    </script>
+  </body>
+</html>
