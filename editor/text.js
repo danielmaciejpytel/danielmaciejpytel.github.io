@@ -17,6 +17,13 @@ export function count(projects, group, lang) {
 /** Wide cards first, so that the last row is always full */
 export const wideCards = (games) => [0, 4, 2][games % 3];
 
+/** Names and cover titles used to be shared by both languages. A draft kept in a browser or an editor left open may still hold such data */
+export const splitNames = (projects) => projects.map((p) => {
+  if (p.name === undefined) return p;
+  const { name, title, en, pl, ...rest } = p, own = () => ({ name, ...(title && { title: [...title] }) });
+  return { ...rest, en: { ...own(), ...en }, pl: { ...own(), ...pl } };
+});
+
 /** Tells one version of the data from another, to see whether a page already shows the newest one */
 export const sum = (text) => { let n = 5381; for (let i = 0; i < text.length; i++) n = (n * 33 + text.charCodeAt(i)) | 0; return String(n); };
 

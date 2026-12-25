@@ -11,6 +11,7 @@ let data, saved, before, past = [], future = [], pop = null, chosen = 'texts';
 /* saving */
 let timer, busy = false, again = false, notice = '', lastField = null, keys = 0;
 const copy = () => JSON.stringify(data);
+const nameOf = (p) => p[view.lang].name;
 const project = (slug) => data.projects.find((p) => p.slug === slug);
 const state = (text, bad = false) => { $('#state').textContent = text; $('#state').className = bad ? 'bad' : ''; };
 const steps = () => { $('#publish').disabled = !backend.changed?.() && !pop?.dirty && copy() === saved; $('#undo').disabled = !past.length && !pop?.dirty; $('#redo').disabled = !future.length || !!pop; };
@@ -89,10 +90,10 @@ const langs = (now, set) => el('div', { className: 'set' }, ['pl', 'en'].map((l)
 const siteNames = { tagline: 'Odręczne hasło', bar: 'Tekst na czarnym pasku', intro: 'Opis', browse: 'Pierwszy przycisk', mods: 'Nagłówek modyfikacji', games: 'Nagłówek gier', toolsTitle: 'Nagłówek narzędzi', contactTitle: 'Nagłówek linków', title: 'Tytuł karty w przeglądarce', compareText: 'Podpis animacji', fetched: 'Podpis pod liczbami', snowOn: 'Przycisk, gdy śnieg nie pada', snowOff: 'Przycisk, gdy śnieg pada', downloads: 'Podpis liczby pobrań' };
 const linkNames = { github: 'Link do GitHuba', artstation: 'Link do ArtStation', linkedin: 'Link do LinkedIn' };
 const projectFields = {
-  name: (p) => prop('Nazwa', p, 'name', { path: `project:${p.slug}:name` }),
+  name: (p, l) => local(p, l, 'name', 'Nazwa'),
   line: (p, l) => local(p, l, 'line', 'Opis', true), kind: (p, l) => local(p, l, 'kind', 'Rodzaj'), status: (p, l) => local(p, l, 'status', 'Stan'), role: (p, l) => local(p, l, 'role', 'Twoja rola'), brush: (p, l) => local(p, l, 'brush', 'Odręczny dopisek'),
   stack: (p) => field('Technologie, po przecinku (pierwsza jest na karcie)', () => p.stack.join(', '), (v) => { p.stack = v.split(',').map((s) => s.trim()).filter(Boolean); }),
-  title: (p) => field('Tytuł na okładce, każda linia osobno', () => (p.title ?? []).join('\n'), (v) => { const t = v.split('\n').map((s) => s.trim()).filter(Boolean); if (t.length) p.title = t; else delete p.title; }, { area: true, path: `project:${p.slug}:title` }),
+  title: (p, l) => field('Tytuł na okładce, każda linia osobno', () => (p[l].title ?? []).join('\n'), (v) => { const t = v.split('\n').map((s) => s.trim()).filter(Boolean); if (t.length) p[l].title = t; else delete p[l].title; }, { area: true, lang: l, path: `project:${p.slug}:title` }),
   shade: (p) => prop('Kolor cienia pod tytułem', p, 'shade', { type: 'color' }),
   repo: (p) => prop('Repozytorium na GitHubie (sama nazwa)', p, 'repo', {}, true),
   logo: (p) => el('div', { className: 'item' }, picture(p.logo), el('div', { className: 'tools' }, upload('Zmień logo', ([name]) => { p.logo = name; }))),
@@ -119,12 +120,12 @@ const rows = (l, i) => ['Nagłówek', 'Tekst'].map((label, k) => prop(label, dat
 function slides() {
   const list = data.site.slides, ready = data.projects.filter((p) => p.group !== 'featured');
   return [list.map((s, i) => el('div', { className: 'item line' }, picture(s.image), el('div', { className: 'item', style: 'border:0;padding:0' },
-    el('select', { ariaLabel: 'Projekt na slajdzie', onchange: (e) => act(() => { s.slug = e.target.value; }) }, !project(s.slug) && el('option', { value: s.slug, textContent: 'Wybierz projekt', selected: true }), ready.map((p) => el('option', { value: p.slug, textContent: p.name, selected: p.slug === s.slug }))),
+    el('select', { ariaLabel: 'Projekt na slajdzie', onchange: (e) => act(() => { s.slug = e.target.value; }) }, !project(s.slug) && el('option', { value: s.slug, textContent: 'Wybierz projekt', selected: true }), ready.map((p) => el('option', { value: p.slug, textContent: nameOf(p), selected: p.slug === s.slug }))),
     el('div', { className: 'tools' }, arrows(list.length, i, (a, b) => swap(list, a, b)), upload('Zmień zdjęcie', ([name]) => { s.image = name; }), button('Usuń', () => act(() => list.splice(i, 1)), { disabled: list.length === 1 }))))),
     el('div', { className: 'tools' }, upload('Dodaj slajd ze zdjęciem', ([image]) => { list.push({ slug: ready[0].slug, image }); }))];
 }
 const siteText = (l, key) => prop(siteNames[key] ?? 'Napis', data.site[l], key, { area: key === 'intro', lang: l, path: `site:${key}` });
-const shared = new Set(['name', 'stack', 'title', 'shade', 'repo', 'logo', 'cover', 'shots']);
+const shared = new Set(['stack', 'shade', 'repo', 'logo', 'cover', 'shots']);
 function parse(path) {
   const [scope, a, b] = path.split(':');
   if (scope === 'project') {
@@ -153,7 +154,7 @@ function drawPop() {
   pop.shows = [];
   const parts = pop.paths.map(parse), owner = parts.find((x) => x.p)?.p;
   popBox.replaceChildren(
-    el('div', { className: 'tools' }, el('b', { textContent: owner?.name ?? (pop.key === 'site:slides' ? 'Slajdy na górze strony' : 'Tekst strony') }), parts.some((x) => x.twoLangs) && langs(pop.lang, (l) => { pop.lang = l; drawPop(); popBox.querySelector('input,textarea')?.focus(); })),
+    el('div', { className: 'tools' }, el('b', { textContent: owner?.[pop.lang].name ?? (pop.key === 'site:slides' ? 'Slajdy na górze strony' : 'Tekst strony') }), parts.some((x) => x.twoLangs) && langs(pop.lang, (l) => { pop.lang = l; drawPop(); popBox.querySelector('input,textarea')?.focus(); })),
     ...parts.map((x) => x.make(pop.lang)).flat(9).filter(Boolean),
     el('div', { className: 'tools' }, owner && button('Cały projekt', () => { finish(); chosen = owner.slug; view.view = 'board'; document.body.classList.add('deep'); draw(); }), el('span', { style: 'flex:1' }), button('Anuluj', cancel), el('button', { className: 'main', textContent: 'Gotowe' })));
   popBox.hidden = false;
@@ -216,16 +217,19 @@ function drawPage() {
 }
 new ResizeObserver(() => { if (data) drawPage(); }).observe($('#stage'));
 function drawWhere() {
-  $('#where').replaceChildren(el('option', { value: '', textContent: 'Strona główna' }), ...data.projects.map((p) => el('option', { value: p.slug, textContent: p.name })));
+  $('#where').replaceChildren(el('option', { value: '', textContent: 'Strona główna' }), ...data.projects.map((p) => el('option', { value: p.slug, textContent: nameOf(p) })));
   $('#where').value = view.slug;
 }
 $('#where').onchange = (e) => { finish(); view.slug = e.target.value; draw(); };
 
 /* the board. Covers are taken from the site itself, so they look exactly the same */
-let covers = {}, sheet;
+let covers = {}, coversLang, sheet;
 async function loadCovers() {
+  const { lang } = view;
   try {
-    const got = await backend.covers(data);
+    const got = await backend.covers(data, lang);
+    if (lang !== view.lang) return;
+    coversLang = lang;
     if (!sheet) { sheet = new CSSStyleSheet(); document.head.append(el('style', { textContent: (got.css.match(/@font-face\s*{[^}]*}/g) ?? []).join('\n') })); }
     sheet.replaceSync(got.css.replace(/:root/g, ':host'));
     covers = got.covers;
@@ -248,7 +252,7 @@ let justDragged = false;
 function drawBoard() {
   const pick = (id) => () => { if (justDragged) return; chosen = id; lastField = null; document.body.classList.add('deep'); drawBoard(); $('#drawer').scrollTop = 0; };
   const tile = (p) => {
-    const t = el('button', { type: 'button', className: `tile${p.group === 'featured' ? ' still' : ''}`, onclick: pick(p.slug), ariaPressed: String(chosen === p.slug) }, thumb(p), el('b', { textContent: p.name }));
+    const t = el('button', { type: 'button', className: `tile${p.group === 'featured' ? ' still' : ''}`, onclick: pick(p.slug), ariaPressed: String(chosen === p.slug) }, thumb(p), el('b', { textContent: nameOf(p) }));
     t.dataset.tile = p.slug;
     return t;
   };
@@ -274,7 +278,7 @@ $('#tiles').addEventListener('pointerdown', (e) => {
   let ghost = null, at = from, scroll = 0;
   const begin = () => {
     const p = project(tile.dataset.tile);
-    ghost = el('div', { className: 'tile ghost' }, thumb(p), el('b', { textContent: p.name }));
+    ghost = el('div', { className: 'tile ghost' }, thumb(p), el('b', { textContent: nameOf(p) }));
     ghost.style.cssText = `width:${box.width}px;left:${box.left}px;top:${box.top}px`;
     document.body.append(ghost); tile.classList.add('drag'); navigator.vibrate?.(15);
     scroll = setInterval(() => { const r = tiles.getBoundingClientRect(), by = at.y < r.top + 50 ? -9 : at.y > r.bottom - 50 ? 9 : 0; if (by) { tiles.scrollTop += by; follow(); } }, 16);
@@ -322,14 +326,14 @@ const setLang = (l) => { view.lang = l; draw(); };
 function projectForm(p) {
   const l = view.lang, F = projectFields, featured = p.group === 'featured', title = (text) => el('h3', { textContent: text });
   return [
-    el('div', { className: 'tools' }, el('h2', { textContent: p.name }), langs(l, setLang)),
+    el('div', { className: 'tools' }, el('h2', { textContent: nameOf(p) }), langs(l, setLang)),
     thumb(p), featured ? el('div', { className: 'tools' }, upload('Zmień logo', ([name]) => { p.logo = name; })) : F.cover(p),
-    F.name(p), !featured && F.brush(p, l), F.line(p, l), F.kind(p, l), F.status(p, l), F.role(p, l), F.stack(p), F.repo(p), !featured && [F.title(p), F.shade(p)],
+    F.name(p, l), !featured && F.brush(p, l), F.line(p, l), F.kind(p, l), F.status(p, l), F.role(p, l), F.stack(p), F.repo(p), !featured && [F.title(p, l), F.shade(p)],
     !featured && [title('Zrzuty ekranu'), F.shots(p)],
     title('Co jest w środku'), F.features(p, l), title('Projekt'),
     !featured && el('div', { className: 'tools' }, shift(p, -1, 'Przesuń wcześniej'), shift(p, 1, 'Przesuń dalej')),
     el('div', { className: 'tools' }, button('Otwórz jego stronę', () => { view.slug = p.slug; view.view = 'page'; draw(); }),
-      !featured && button('Usuń projekt', async () => { if (await ask(`Usunąć „${p.name}” ze strony? Cofniesz to przyciskiem Cofnij, a zdjęcia zostają na dysku.`, 'Usuń projekt')) act(() => { data.projects.splice(data.projects.indexOf(p), 1); data.site.slides = data.site.slides.length > 1 ? data.site.slides.filter((s) => s.slug !== p.slug) : data.site.slides; chosen = 'texts'; if (view.slug === p.slug) view.slug = ''; }); }, { className: 'danger' }))];
+      !featured && button('Usuń projekt', async () => { if (await ask(`Usunąć „${nameOf(p)}” ze strony? Cofniesz to przyciskiem Cofnij, a zdjęcia zostają na dysku.`, 'Usuń projekt')) act(() => { data.projects.splice(data.projects.indexOf(p), 1); data.site.slides = data.site.slides.length > 1 ? data.site.slides.filter((s) => s.slug !== p.slug) : data.site.slides; chosen = 'texts'; if (view.slug === p.slug) view.slug = ''; }); }, { className: 'danger' }))];
 }
 const rest = ['projects', 'tools', 'contact', 'more', 'nexus', 'downloads', 'compare', 'compareText', 'repo', 'download', 'oldBuild', 'role_', 'status', 'stack', 'version', 'updated', 'features', 'next', 'fetched', 'snowOn', 'snowOff', 'lost', 'back'];
 function textsForm() {
@@ -355,11 +359,12 @@ async function add() {
   if (!(await ask('Nowy projekt pojawi się na końcu gier.', 'Dodaj projekt', [el('label', {}, 'Nazwa projektu', input)])) || !input.value.trim()) return;
   const name = input.value.trim();
   const base = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'projekt';
+  const own = () => ({ name, title: name.split(/\s+/).slice(0, 2) });
   let slug = base;
   for (let i = 2; project(slug); i++) slug = `${base}-${i}`;
   act(() => {
-    data.projects.splice(data.projects.findLastIndex((p) => p.group === 'game') + 1 || 1, 0, { slug, group: 'game', name, stack: ['Unity 6'], title: name.split(/\s+/).slice(0, 2), shade: '#141312',
-      en: { kind: 'game', role: 'Solo project', status: 'In development', line: '', features: [], brush: '' }, pl: { kind: 'gra', role: 'Projekt solo', status: 'W rozwoju', line: '', features: [], brush: '' } });
+    data.projects.splice(data.projects.findLastIndex((p) => p.group === 'game') + 1 || 1, 0, { slug, group: 'game', stack: ['Unity 6'], shade: '#141312',
+      en: { ...own(), kind: 'game', role: 'Solo project', status: 'In development', line: '', features: [], brush: '' }, pl: { ...own(), kind: 'gra', role: 'Projekt solo', status: 'W rozwoju', line: '', features: [], brush: '' } });
     chosen = slug;
     document.body.classList.add('deep');
   });
@@ -376,7 +381,7 @@ function draw() {
     b.onclick = () => { finish(); view[key] = value; draw(); };
   });
   drawWhere(); drawPage(); steps();
-  if (board) { drawBoard(); if (!sheet || backend.online) loadCovers(); }
+  if (board) { drawBoard(); if (coversLang !== view.lang || backend.online) loadCovers(); }
 }
 
 // iOS keeps the page under its keyboard: fit the editor in what is left

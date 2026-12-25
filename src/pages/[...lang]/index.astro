@@ -24,11 +24,11 @@ const downloads = statsOf(utpp).downloads;
       {slides.map(({ p, pic, mark }, i) => (
         <div class:list={['slide', { on: i === 0 }]} {...pick('site:slides')}>
           <Image {...named(pic)} src={image(pic)} alt="" widths={[640, 960]} sizes="(max-width:960px) 100vw, 56vw" loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
-          <a href={url(lang, `projects/${p.slug}/`)} {...mark.pick('name', 'status', 'kind', 'stack')}><span class="tag" {...mark.live('status')}>{p[lang].status}</span><b {...mark.live('name')}>{p.name}</b><span class="kind">{p[lang].kind}, {p.stack[0]}</span></a>
+          <a href={url(lang, `projects/${p.slug}/`)} {...mark.pick('name', 'status', 'kind', 'stack')}><span class="tag" {...mark.live('status')}>{p[lang].status}</span><b {...mark.live('name')}>{p[lang].name}</b><span class="kind">{p[lang].kind}, {p.stack[0]}</span></a>
         </div>
       ))}
       <canvas class="fall" aria-hidden="true"></canvas>
-      <div class="dots">{slides.map(({ p }, i) => <button type="button" aria-label={p.name} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}</div>
+      <div class="dots">{slides.map(({ p }, i) => <button type="button" aria-label={p[lang].name} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}</div>
     </div>
     <div class="hero-text">
       <p class="tag counts">{groups.map((k) => <span>{count(projects, k, lang)}</span>)}</p>
@@ -44,7 +44,7 @@ const downloads = statsOf(utpp).downloads;
     <h2 class="mark" {...edit('site:mods')}>{t.mods}</h2>
     <div class="mod">
     <div class="mod-text">
-      <h3 {...mod.pick('logo', 'name')}><Image {...named(utpp.logo)} src={image(utpp.logo!)} alt={utpp.name} widths={[520, 1000]} sizes="(max-width:960px) 92vw, 500px" /></h3>
+      <h3 {...mod.pick('logo', 'name')}><Image {...named(utpp.logo)} src={image(utpp.logo!)} alt={utpp[lang].name} widths={[520, 1000]} sizes="(max-width:960px) 92vw, 500px" /></h3>
       <p class="lead" {...mod.edit('line')}>{utpp[lang].line}</p>
       {downloads && <p class="count" {...pick('site:downloads')}><b>{number(downloads, lang)}</b> {t.downloads.toLowerCase().replace('nexus', 'Nexus')}</p>}
       <p class="row"><a class="btn" href={url(lang, 'projects/utpp/')} {...edit('site:more')}>{t.more}</a><a class="btn line" href={`https://www.nexusmods.com/cyberpunk2077/mods/${utpp.nexus}`} {...edit('site:nexus')}>{t.nexus}</a></p>

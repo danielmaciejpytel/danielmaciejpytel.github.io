@@ -1,5 +1,5 @@
 // The editor on this computer: data in the files next to it, preview from the local copy of the site
-import { sum } from './text.js';
+import { splitNames, sum } from './text.js';
 const SITE = 'http://localhost:4321';
 const version = {}, saved = {};
 let frame, shown, pageVersion, timer;
@@ -26,7 +26,7 @@ export const local = {
   view: {},
   async load() {
     const got = await (await fetch('/data')).json(), data = {};
-    for (const kind of ['projects', 'site']) { data[kind] = got[kind].data; version[kind] = got[kind].version; saved[kind] = JSON.stringify(data[kind]); }
+    for (const kind of ['projects', 'site']) { data[kind] = kind === 'projects' ? splitNames(got[kind].data) : got[kind].data; version[kind] = got[kind].version; saved[kind] = JSON.stringify(data[kind]); }
     return data;
   },
   async save(data) {
@@ -55,8 +55,8 @@ export const local = {
   pictureUrl: (name) => `/picture/${name}`,
   upload: async (file) => (await post(`/picture/${encodeURIComponent(file.name)}`, file)).name,
   // Covers from the site itself, so they look exactly the same
-  async covers() {
-    const page = new DOMParser().parseFromString(await (await fetch('/site/pl/')).text(), 'text/html');
+  async covers(_, lang) {
+    const page = new DOMParser().parseFromString(await (await fetch(lang === 'pl' ? '/site/pl/' : '/site/')).text(), 'text/html');
     for (const img of page.querySelectorAll('.cover img')) {
       img.setAttribute('src', `/site${img.getAttribute('src')}`); img.removeAttribute('loading');
       if (img.srcset) img.setAttribute('srcset', img.getAttribute('srcset').replace(/(^|,\s*)\//g, '$1/site/'));

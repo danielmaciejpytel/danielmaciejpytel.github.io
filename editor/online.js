@@ -4,7 +4,7 @@ import { check } from './check.js';
 import { buildResult, checkKey, commit, head, historyUrl, keyUrl, rawUrl, readText, setKey } from './github.js';
 import { adopt, apply, builtPicture, forgetPictures, showSlide } from './preview.js';
 import { watch } from './page.js';
-import { cleanName, pictureName, sum } from './text.js';
+import { cleanName, pictureName, splitNames, sum } from './text.js';
 
 const KEY = 'editor-key', DRAFT = 'editor-draft', PICTURES = 'src/assets/projects/', COVERS = 'src/assets/covers/', LARGEST = 2560;
 const paths = { projects: 'data/projects.json', site: 'data/site.json' };
@@ -37,7 +37,7 @@ async function shrink(file) {
 }
 
 /* what is published, and what waits */
-let base, data, pages = new Set(), frame, receive, tellPage = () => {}, shown = '', homePage, publishing = false;
+let base, data, pages = new Set(), frame, receive, tellPage = () => {}, shown = '', homePages = {}, publishing = false;
 const changed = () => !same(data, base.data);
 const pictureUrl = (name) => waiting.get(name)?.url ?? builtPicture(name) ?? rawUrl((base.files.has(COVERS + name) ? COVERS : PICTURES) + name);
 const keepDraft = () => {
@@ -45,7 +45,7 @@ const keepDraft = () => {
 };
 async function readBase() {
   const now = await head(), [projects, site] = await Promise.all(Object.values(paths).map(async (p) => JSON.parse(await readText(now.files.get(p)))));
-  return { ...now, data: { projects, site } };
+  return { ...now, data: { projects: splitNames(projects), site } };
 }
 const pageText = async (path) => (await fetch(path, { cache: 'reload' })).text();
 
@@ -61,14 +61,14 @@ const online = {
     const draft = JSON.parse(localStorage.getItem(DRAFT) ?? 'null');
     if (draft) {
       const moved = !same(draft.from, Object.values(paths).map((p) => base.files.get(p)));
-      if (!moved || await ui.ask('Masz nieopublikowane zmiany, ale strona zmieniła się w międzyczasie, na przykład na innym urządzeniu. Zachować Twoje zmiany z tego urządzenia? Zastąpią nowsze teksty.', 'Zachowaj moje')) data = draft.data;
+      if (!moved || await ui.ask('Masz nieopublikowane zmiany, ale strona zmieniła się w międzyczasie, na przykład na innym urządzeniu. Zachować Twoje zmiany z tego urządzenia? Zastąpią nowsze teksty.', 'Zachowaj moje')) data = { ...draft.data, projects: splitNames(draft.data.projects) };
       keepDraft();
     }
     if (!changed()) await dropPictures();
     return structuredClone(data);
   },
   hello: () => (changed() ? online.status() : null),
-  status: () => (changed() ? 'Zmiany czekają na „Opublikuj”' : 'Wszystko opublikowane'),
+  status: () => (changed() ? 'Zmiany czekają na „Opublikuj”' : 'Brak zmian do opublikowania'),
   async save(next) {
     const has = async (name) => pictureName.test(name ?? '') && (waiting.has(name) || base.files.has(PICTURES + name) || base.files.has(COVERS + name));
     for (const kind of ['projects', 'site']) { const problem = await check(kind, next[kind], has); if (problem) throw Object.assign(new Error(problem), { refused: true }); }
@@ -111,15 +111,16 @@ const online = {
     waiting.set(name, { blob, url: URL.createObjectURL(blob) });
     return name;
   },
-  async covers(now) {
-    homePage ??= (async () => {
-      const html = await pageText('/pl/'), page = new DOMParser().parseFromString(html, 'text/html');
+  async covers(now, lang) {
+    const path = lang === 'pl' ? '/pl/' : '/';
+    homePages[lang] ??= (async () => {
+      const html = await pageText(path), page = new DOMParser().parseFromString(html, 'text/html');
       const css = await Promise.all([...page.querySelectorAll('link[rel=stylesheet],style')].map((x) => (x.href ? pageText(x.getAttribute('href')) : x.textContent)));
       return { html, css: css.join('\n') };
     })();
-    const { html, css } = await homePage, page = new DOMParser().parseFromString(html, 'text/html');
+    const { html, css } = await homePages[lang], page = new DOMParser().parseFromString(html, 'text/html');
     page.querySelectorAll('.cover img').forEach((img) => img.removeAttribute('loading'));
-    apply(page, now, 'pl', pictureUrl);
+    apply(page, now, lang, pictureUrl);
     showData(); // the drawn covers are known now
     return { css, covers: Object.fromEntries([...page.querySelectorAll('.card')].map((c) => [c.id, c.querySelector('.cover').outerHTML])) };
   }
@@ -158,7 +159,7 @@ async function follow(sha, version) {
     const html = await pageText('/pl/').catch(() => '');
     if (html.includes(`data-version="${version}"`)) {
       await pageText('/').catch(() => ''); // so that this browser does not keep the old one
-      homePage = undefined; forgetPictures(); pages = new Set(base.data.projects.map((p) => p.slug));
+      homePages = {}; forgetPictures(); pages = new Set(base.data.projects.map((p) => p.slug));
       if (!changed()) { await dropPictures(); shown = ''; ui.redraw(); }
       state(changed() ? online.status() : 'Opublikowane. Strona już to pokazuje');
       return;

@@ -1,19 +1,19 @@
 import type { ImageMetadata } from 'astro';
-import { glue, sum } from '../../editor/text.js';
+import { glue, splitNames, sum } from '../../editor/text.js';
 import projectsData from '../../data/projects.json';
 import siteData from '../../data/site.json';
 import statsData from '../../data/stats.json';
 
 export type Lang = 'en' | 'pl';
-type Text = { kind: string; brush?: string; role: string; status: string; line: string; features: string[][] };
+type Text = { name: string; title?: string[]; kind: string; brush?: string; role: string; status: string; line: string; features: string[][] };
 export type Project = {
-  slug: string; repo?: string; nexus?: number; group: string; name: string; title?: string[]; shade?: string;
+  slug: string; repo?: string; nexus?: number; group: string; shade?: string;
   logo?: string; cover?: string; shots?: string[]; anims?: boolean; releaseNote?: boolean;
   stack: string[]; en: Text; pl: Text;
 };
 type Stats = { updated?: string; version?: string | null; release?: string | null; downloads?: number };
 
-export const projects = (projectsData as Project[]).map((p) => ({ ...p, pl: glue(p.pl) as Text }));
+export const projects = (splitNames(projectsData) as Project[]).map((p) => ({ ...p, pl: glue(p.pl) as Text }));
 export const statsOf = (p: Project): Stats => (statsData.projects as Record<string, Stats>)[p.slug] ?? {};
 export const fetched = statsData.fetched as string | null;
 

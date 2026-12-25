@@ -13,14 +13,15 @@ export async function check(kind, data, hasPicture) {
   for (const p of data) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug ?? '') || seen.has(p.slug)) return `Zły albo powtórzony adres projektu: ${p.slug}`;
     seen.add(p.slug);
-    if (!text(p.name) || !p.name.trim()) return 'Projekt musi mieć nazwę';
-    if (!Array.isArray(p.stack) || !p.stack.length || !p.stack.every((s) => text(s) && s)) return `${p.name}: wpisz co najmniej jedną technologię`;
-    if (p.shade && !/^#[0-9a-f]{6}$/i.test(p.shade)) return `${p.name}: zły kolor cienia`;
+    for (const [lang, language] of [['pl', 'polsku'], ['en', 'angielsku']]) if (!text(p[lang]?.name) || !p[lang].name.trim()) return `Projekt ${p.slug} musi mieć nazwę po ${language}`;
+    const { name } = p.pl;
+    if (!Array.isArray(p.stack) || !p.stack.length || !p.stack.every((s) => text(s) && s)) return `${name}: wpisz co najmniej jedną technologię`;
+    if (p.shade && !/^#[0-9a-f]{6}$/i.test(p.shade)) return `${name}: zły kolor cienia`;
     for (const lang of ['pl', 'en']) {
       const x = p[lang];
-      if (!x || !['kind', 'role', 'status', 'line'].every((k) => text(x[k])) || !Array.isArray(x.features) || !x.features.every((f) => f.length === 2 && f.every(text))) return `${p.name}: brakuje pól (${lang})`;
+      if (!x || !['kind', 'role', 'status', 'line'].every((k) => text(x[k])) || !Array.isArray(x.features) || !x.features.every((f) => f.length === 2 && f.every(text))) return `${name}: brakuje pól (${lang})`;
     }
-    for (const name of [p.cover, p.logo, ...(p.shots ?? [])].filter(Boolean))
-      if (!(await hasPicture(name))) return `${p.name}: nie ma obrazu ${name}`;
+    for (const picture of [p.cover, p.logo, ...(p.shots ?? [])].filter(Boolean))
+      if (!(await hasPicture(picture))) return `${name}: nie ma obrazu ${picture}`;
   }
 }

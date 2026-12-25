@@ -3,7 +3,7 @@
 import { count, glue, groups, wideCards } from './text.js';
 import { write } from './page.js';
 
-const TWO_LANGUAGES = ['kind', 'role', 'status', 'line', 'brush', 'features'];
+const TWO_LANGUAGES = ['name', 'title', 'kind', 'role', 'status', 'line', 'brush', 'features'];
 const built = new Map(); // picture name → how a built page shows it
 const drawings = new Map(); // project → its cover drawn in code
 const originals = new WeakMap(); // page → its first cards
@@ -87,7 +87,7 @@ export function apply(doc, data, lang, pictureUrl) {
       rename(a, slugOf(a), p.slug);
       a.querySelector('.kind').textContent = `${p[lang].kind}, ${p.stack[0]}`;
     });
-    fit(pic.querySelector('.dots'), 'button', slides.length).forEach((b, i) => b.setAttribute('aria-label', find(slides[i].slug).name));
+    fit(pic.querySelector('.dots'), 'button', slides.length).forEach((b, i) => b.setAttribute('aria-label', find(slides[i].slug)[lang].name));
     showSlide(doc, Math.max(0, Math.min(slides.length - 1, all('.slide').findIndex((s) => s.classList.contains('on')))));
     cards(doc.querySelector('#projects .grid'), games, wideCards(games.length));
     cards(doc.querySelector('#tools .grid'), data.projects.filter((p) => p.group === 'tool'));
@@ -98,7 +98,7 @@ export function apply(doc, data, lang, pictureUrl) {
   /* page of a project */
   const sub = doc.querySelector('.hero.sub'), p = sub && find(slugOf(sub.querySelector('h1')));
   if (p) {
-    sub.querySelector('h1').classList.toggle('long', p.name.length > 16);
+    sub.querySelector('h1').classList.toggle('long', p[lang].name.length > 16);
     if (p.group !== 'featured') setCover(sub.querySelector('.hero-pic'), p);
     const stack = doc.querySelector(`.facts [data-edit="project:${p.slug}:stack"]`);
     if (stack) stack.textContent = p.stack.join(', ');
@@ -120,7 +120,7 @@ export function apply(doc, data, lang, pictureUrl) {
       fit(shots, 'img', names.length, () => make('img', { alt: '' })).forEach((img, i) => setPicture(img, names[i]));
     }
     const at = data.projects.indexOf(p);
-    cards(doc.querySelector('article > nav .grid'), [...data.projects.slice(at + 1), ...data.projects.slice(0, at)].filter((q) => q.title || q.cover).slice(0, 3));
+    cards(doc.querySelector('article > nav .grid'), [...data.projects.slice(at + 1), ...data.projects.slice(0, at)].filter((q) => q.group !== 'featured').slice(0, 3));
   }
 
   /* both */
@@ -140,8 +140,7 @@ function textOf(data, path, lang) {
   else {
     const p = data.projects.find((q) => q.slug === a), two = TWO_LANGUAGES.includes(b.split('.')[0]);
     if (!p) return undefined;
-    if (b === 'title') return (p.title ?? [p.name]).join('\n');
-    value = dig(two ? p[lang] : p, b) ?? '';
+    value = b === 'title' ? (p[lang].title ?? [p[lang].name]).join('\n') : dig(two ? p[lang] : p, b) ?? '';
     if (!two) return value;
   }
   return lang === 'pl' ? glue(value) : value;

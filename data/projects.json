@@ -4,7 +4,6 @@
     "repo": "uttp",
     "nexus": 35614,
     "group": "featured",
-    "name": "Ultimate Third Person Project",
     "logo": "utpp_logo.png",
     "anims": true,
     "stack": [
@@ -13,6 +12,7 @@
       "redscript"
     ],
     "en": {
+      "name": "Ultimate Third Person Project",
       "kind": "Cyberpunk 2077 mod",
       "role": "Solo project",
       "status": "In development",
@@ -45,6 +45,7 @@
       ]
     },
     "pl": {
+      "name": "Ultimate Third Person Project",
       "kind": "mod do Cyberpunk 2077",
       "role": "Projekt solo",
       "status": "W rozwoju",
@@ -81,7 +82,6 @@
     "slug": "erling",
     "repo": "erling",
     "group": "game",
-    "name": "Erling",
     "logo": "erling_logo.png",
     "shots": [
       "erling_gameplay.png",
@@ -92,7 +92,13 @@
       "C++",
       "UMG"
     ],
+    "cover": "cover_erling.jpg",
+    "shade": "#123018",
     "en": {
+      "name": "Erling",
+      "title": [
+        "Erling"
+      ],
       "kind": "Football playground",
       "role": "Solo project",
       "status": "Portfolio prototype",
@@ -118,6 +124,10 @@
       "brush": "dribble, shoot, score"
     },
     "pl": {
+      "name": "Erling",
+      "title": [
+        "Erling"
+      ],
       "kind": "piłkarski plac zabaw",
       "role": "Projekt solo",
       "status": "Prototyp do portfolio",
@@ -141,18 +151,12 @@
         ]
       ],
       "brush": "drybling, strzał, gol"
-    },
-    "cover": "cover_erling.jpg",
-    "title": [
-      "Erling"
-    ],
-    "shade": "#123018"
+    }
   },
   {
     "slug": "project-two",
     "repo": "project-two",
     "group": "game",
-    "name": "Project Two: Red vs Blue",
     "shots": [
       "project_two_gameplay.png",
       "project_two_menu.png"
@@ -161,7 +165,14 @@
       "Unity 6",
       "C#"
     ],
+    "cover": "cover_project_two.jpg",
+    "shade": "#1a1a1c",
     "en": {
+      "name": "Project Two: Red vs Blue",
+      "title": [
+        "Project",
+        "Two"
+      ],
       "kind": "Turn-based tactics",
       "role": "Artist in 2021, solo developer now",
       "status": "Released",
@@ -187,6 +198,11 @@
       "brush": "red versus blue"
     },
     "pl": {
+      "name": "Project Two: Red vs Blue",
+      "title": [
+        "Project",
+        "Two"
+      ],
       "kind": "taktyka turowa",
       "role": "Grafik w 2021, teraz projekt solo",
       "status": "Wydane",
@@ -210,19 +226,12 @@
         ]
       ],
       "brush": "czerwoni na niebieskich"
-    },
-    "cover": "cover_project_two.jpg",
-    "title": [
-      "Project",
-      "Two"
-    ],
-    "shade": "#1a1a1c"
+    }
   },
   {
     "slug": "raven",
     "repo": "raven",
     "group": "game",
-    "name": "Raven: Skull Island",
     "releaseNote": true,
     "logo": "raven_logo.png",
     "shots": [
@@ -235,7 +244,13 @@
       "C#",
       "URP"
     ],
+    "cover": "cover_raven.jpg",
+    "shade": "#04120f",
     "en": {
+      "name": "Raven: Skull Island",
+      "title": [
+        "Raven"
+      ],
       "kind": "Pirate adventure",
       "role": "Lead Artist in 2021, solo developer now",
       "status": "In development",
@@ -261,6 +276,10 @@
       "brush": "a cursed island"
     },
     "pl": {
+      "name": "Raven: Wyspa Czaszki",
+      "title": [
+        "Raven"
+      ],
       "kind": "piracka przygoda",
       "role": "Lead Artist w 2021, teraz projekt solo",
       "status": "W rozwoju",
@@ -284,18 +303,12 @@
         ]
       ],
       "brush": "przeklęta wyspa"
-    },
-    "cover": "cover_raven.jpg",
-    "title": [
-      "Raven"
-    ],
-    "shade": "#04120f"
+    }
   },
   {
     "slug": "knife-walker",
     "repo": "knife-walker",
     "group": "game",
-    "name": "Knife Walker",
     "shots": [
       "knife_walker_street.png",
       "knife_walker_scene.png"
@@ -304,7 +317,14 @@
       "Unity 6",
       "Adventure Creator"
     ],
+    "cover": "cover_knife_walker.jpg",
+    "shade": "#0d0d18",
     "en": {
+      "name": "Knife Walker",
+      "title": [
+        "Knife",
+        "Walker"
+      ],
       "kind": "Point-and-click",
       "role": "Solo project",
       "status": "Early demo",
@@ -322,6 +342,11 @@
       "brush": "cyber-noir in pixels"
     },
     "pl": {
+      "name": "Knife Walker",
+      "title": [
+        "Knife",
+        "Walker"
+      ],
       "kind": "point-and-click",
       "role": "Projekt solo",
       "status": "Wczesne demo",
@@ -337,19 +362,12 @@
         ]
       ],
       "brush": "cyber-noir w pikselach"
-    },
-    "cover": "cover_knife_walker.jpg",
-    "title": [
-      "Knife",
-      "Walker"
-    ],
-    "shade": "#0d0d18"
+    }
   },
   {
     "slug": "bro-bots",
     "repo": "bro-bots",
     "group": "game",
-    "name": "BroBots",
     "shots": [
       "bro_bots.jpg"
     ],
@@ -358,7 +376,14 @@
       "C#",
       "URP"
     ],
+    "cover": "cover_bro_bots.jpg",
+    "shade": "#120d0c",
     "en": {
+      "name": "BroBots",
+      "title": [
+        "Bro",
+        "Bots"
+      ],
       "kind": "Arena action",
       "role": "Jam team in 2021, solo developer now",
       "status": "In development",
@@ -380,6 +405,11 @@
       "brush": "saws, lasers and lava"
     },
     "pl": {
+      "name": "BroBots",
+      "title": [
+        "Bro",
+        "Bots"
+      ],
       "kind": "akcja na arenie",
       "role": "Zespół na game jamie w 2021, teraz projekt solo",
       "status": "W rozwoju",
@@ -399,19 +429,12 @@
         ]
       ],
       "brush": "piły, lasery i lawa"
-    },
-    "cover": "cover_bro_bots.jpg",
-    "title": [
-      "Bro",
-      "Bots"
-    ],
-    "shade": "#120d0c"
+    }
   },
   {
     "slug": "moon-patrol-remake",
     "repo": "moon-patrol-remake",
     "group": "game",
-    "name": "Moon Patrol Remake",
     "shots": [
       "moon.png"
     ],
@@ -419,7 +442,14 @@
       "Unity 6",
       "C#"
     ],
+    "cover": "cover_moon_patrol.jpg",
+    "shade": "#071312",
     "en": {
+      "name": "Moon Patrol Remake",
+      "title": [
+        "Moon",
+        "Patrol"
+      ],
       "kind": "2D arcade",
       "role": "Lead graphic designer in 2021, solo developer now",
       "status": "Source only",
@@ -437,6 +467,11 @@
       "brush": "all the way from A to Z"
     },
     "pl": {
+      "name": "Moon Patrol Remake",
+      "title": [
+        "Moon",
+        "Patrol"
+      ],
       "kind": "zręcznościowa 2D",
       "role": "Główny grafik w 2021, teraz projekt solo",
       "status": "Tylko kod źródłowy",
@@ -452,19 +487,12 @@
         ]
       ],
       "brush": "cała trasa od A do Z"
-    },
-    "cover": "cover_moon_patrol.jpg",
-    "title": [
-      "Moon",
-      "Patrol"
-    ],
-    "shade": "#071312"
+    }
   },
   {
     "slug": "cyber-chase",
     "repo": "cyber-chase",
     "group": "game",
-    "name": "Cyber-Chase",
     "shots": [
       "cyber_chase.jpg"
     ],
@@ -472,7 +500,14 @@
       "Unity 6",
       "C#"
     ],
+    "cover": "cover_cyber_chase.jpg",
+    "shade": "#14021f",
     "en": {
+      "name": "Cyber-Chase",
+      "title": [
+        "Cyber",
+        "Chase"
+      ],
       "kind": "Arcade chase",
       "role": "Solo project",
       "status": "Preserved archive",
@@ -490,6 +525,11 @@
       "brush": "outrun the police"
     },
     "pl": {
+      "name": "Cyber-Chase",
+      "title": [
+        "Cyber",
+        "Chase"
+      ],
       "kind": "zręcznościowy pościg",
       "role": "Projekt solo",
       "status": "Zachowane archiwum",
@@ -505,19 +545,12 @@
         ]
       ],
       "brush": "ucieknij policji"
-    },
-    "cover": "cover_cyber_chase.jpg",
-    "title": [
-      "Cyber",
-      "Chase"
-    ],
-    "shade": "#14021f"
+    }
   },
   {
     "slug": "burnitmeter",
     "repo": "burnitmeter",
     "group": "tool",
-    "name": "Burnitmeter",
     "shots": [
       "burnit_menu.png"
     ],
@@ -525,7 +558,13 @@
       "Rust",
       "Win32"
     ],
+    "shade": "#0c201b",
     "en": {
+      "name": "Burnitmeter",
+      "title": [
+        "Burnit",
+        "meter"
+      ],
       "kind": "Windows app",
       "role": "Solo project",
       "status": "Released",
@@ -543,6 +582,11 @@
       "brush": "how much is left"
     },
     "pl": {
+      "name": "Burnitmeter",
+      "title": [
+        "Burnit",
+        "meter"
+      ],
       "kind": "aplikacja Windows",
       "role": "Projekt solo",
       "status": "Wydane",
@@ -558,22 +602,22 @@
         ]
       ],
       "brush": "ile jeszcze zostało"
-    },
-    "title": [
-      "Burnit",
-      "meter"
-    ],
-    "shade": "#0c201b"
+    }
   },
   {
     "slug": "gamedev-systems-guide",
     "repo": "gamedev-systems-guide",
     "group": "tool",
-    "name": "GameDev Systems Guide",
     "stack": [
       "Python"
     ],
+    "shade": "#1c1022",
     "en": {
+      "name": "GameDev Systems Guide",
+      "title": [
+        "GameDev",
+        "Guide"
+      ],
       "kind": "Written guide",
       "role": "Author",
       "status": "Available",
@@ -591,6 +635,11 @@
       "brush": "start with the problem"
     },
     "pl": {
+      "name": "GameDev Systems Guide",
+      "title": [
+        "GameDev",
+        "Guide"
+      ],
       "kind": "poradnik",
       "role": "Autor",
       "status": "Dostępny",
@@ -606,22 +655,22 @@
         ]
       ],
       "brush": "najpierw problem"
-    },
-    "title": [
-      "GameDev",
-      "Guide"
-    ],
-    "shade": "#1c1022"
+    }
   },
   {
     "slug": "jev-lanepilot",
     "repo": "jev-lanepilot",
     "group": "tool",
-    "name": "Jev LanePilot",
     "stack": [
       "Node.js"
     ],
+    "shade": "#0b1426",
     "en": {
+      "name": "Jev LanePilot",
+      "title": [
+        "Lane",
+        "Pilot"
+      ],
       "kind": "Developer tool",
       "role": "Solo project",
       "status": "Version 0.1.0",
@@ -639,6 +688,11 @@
       "brush": "who takes the task"
     },
     "pl": {
+      "name": "Jev LanePilot",
+      "title": [
+        "Lane",
+        "Pilot"
+      ],
       "kind": "narzędzie dla programistów",
       "role": "Projekt solo",
       "status": "Wersja 0.1.0",
@@ -654,11 +708,6 @@
         ]
       ],
       "brush": "kto zrobi to zadanie"
-    },
-    "title": [
-      "Lane",
-      "Pilot"
-    ],
-    "shade": "#0b1426"
+    }
   }
 ]
