@@ -77,22 +77,31 @@ function caps() {
     });
 }
 
-// One snow crystal, drawn once at its own size. Six equal arms; far ones are plain stars, near ones have branches of three kinds
-const branches: [number, number][][] = [[[0.5, 0.34], [0.76, 0.22]], [[0.36, 0.26], [0.62, 0.36]], [[0.62, 0.38]]]; // place on the arm, length
+// One snow crystal, drawn once at its own size. Six equal arms, everything else is random, so no two are alike. Far ones are plain stars
 function crystal(r: number, ratio: number) {
-  const canvas = document.createElement('canvas'), g = canvas.getContext('2d')!, half = Math.ceil((r + 1) * ratio);
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d')!, half = Math.ceil((r + 1) * ratio), chance = (p: number) => Math.random() < p;
   canvas.width = canvas.height = half * 2;
   g.translate(half, half);
   g.scale(ratio, ratio);
-  g.strokeStyle = '#eef4ff';
-  g.lineWidth = Math.max(0.8, r * 0.13);
+  g.strokeStyle = g.fillStyle = '#eef4ff';
+  g.lineWidth = Math.max(0.55, r * between(0.07, 0.12));
   g.lineCap = 'round';
-  const kind = r < 4 ? [] : branches[Math.floor(Math.random() * branches.length)];
+  const near = r > 3, lean = between(0.65, 1.15); // how far the branches lean out from the arm
+  const count = !near ? 0 : r > 5 && chance(0.5) ? 3 : chance(0.6) ? 2 : 1, first = between(0.4, 0.55), longest = between(0.22, 0.4), grows = chance(0.35);
+  const branches = Array.from({ length: count }, (_, n) => [first + n * ((0.84 - first) / count), longest * (grows ? 0.55 + n * 0.25 : 1 - n * 0.25)]);
+  // The middle holds one thing at most, otherwise a small flake turns into a disc
+  const middle = r > 4 ? Math.random() : 1, plate = middle < 0.3 ? between(0.3, 0.38) * r : 0, between6 = middle > 0.3 && middle < 0.55 ? between(0.28, 0.42) * r : 0, dots = near && chance(0.25);
   for (let arm = 0; arm < 6; arm++) {
     g.beginPath();
-    g.moveTo(0, 0); g.lineTo(0, -r);
-    for (const [at, long] of kind) { g.moveTo(-long * r * 0.87, -(at + long * 0.5) * r); g.lineTo(0, -at * r); g.lineTo(long * r * 0.87, -(at + long * 0.5) * r); }
+    g.moveTo(0, 0); g.lineTo(0, -r * (dots ? 0.86 : 1));
+    for (const [at, long] of branches) {
+      const x = Math.sin(lean) * long * r, y = -(at + Math.cos(lean) * long) * r;
+      g.moveTo(-x, y); g.lineTo(0, -at * r); g.lineTo(x, y);
+    }
+    if (plate) { g.moveTo(0, -plate); g.lineTo(plate * 0.866, -plate / 2); }
+    if (between6) { g.moveTo(0, 0); g.lineTo(between6 / 2, -between6 * 0.866); }
     g.stroke();
+    if (dots) { g.beginPath(); g.arc(0, -r * 0.88, r * 0.12, 0, 6.3); g.fill(); }
     g.rotate(Math.PI / 3);
   }
   return canvas;
@@ -109,7 +118,7 @@ function snowfall(canvas: HTMLCanvasElement) {
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * ratio; canvas.height = h * ratio;
     flakes = Array.from({ length: Math.min(90, Math.max(24, Math.round((w * h) / 11000))) }, () => {
-      const near = Math.random() ** 1.6, r = 2.6 + near * 6.4;
+      const near = Math.random() ** 1.8, r = 1.7 + near * 5.3;
       return { x: Math.random() * w, y: Math.random() * h, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), look: crystal(r, ratio) };
     });
   };
