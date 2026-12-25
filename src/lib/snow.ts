@@ -77,49 +77,25 @@ function caps() {
     });
 }
 
-// One snow crystal, drawn once at its own size. Six equal arms, everything else is random, so no two are alike. Far ones are plain stars
-function crystal(r: number, ratio: number) {
-  const canvas = document.createElement('canvas'), g = canvas.getContext('2d')!, half = Math.ceil((r + 1) * ratio), chance = (p: number) => Math.random() < p;
-  canvas.width = canvas.height = half * 2;
-  g.translate(half, half);
-  g.scale(ratio, ratio);
-  g.strokeStyle = g.fillStyle = '#eef4ff';
-  g.lineWidth = Math.max(0.55, r * between(0.07, 0.12));
-  g.lineCap = 'round';
-  const near = r > 3, lean = between(0.65, 1.15); // how far the branches lean out from the arm
-  const count = !near ? 0 : r > 5 && chance(0.5) ? 3 : chance(0.6) ? 2 : 1, first = between(0.4, 0.55), longest = between(0.22, 0.4), grows = chance(0.35);
-  const branches = Array.from({ length: count }, (_, n) => [first + n * ((0.84 - first) / count), longest * (grows ? 0.55 + n * 0.25 : 1 - n * 0.25)]);
-  // The middle holds one thing at most, otherwise a small flake turns into a disc
-  const middle = r > 4 ? Math.random() : 1, plate = middle < 0.3 ? between(0.3, 0.38) * r : 0, between6 = middle > 0.3 && middle < 0.55 ? between(0.28, 0.42) * r : 0, dots = near && chance(0.25);
-  for (let arm = 0; arm < 6; arm++) {
-    g.beginPath();
-    g.moveTo(0, 0); g.lineTo(0, -r * (dots ? 0.86 : 1));
-    for (const [at, long] of branches) {
-      const x = Math.sin(lean) * long * r, y = -(at + Math.cos(lean) * long) * r;
-      g.moveTo(-x, y); g.lineTo(0, -at * r); g.lineTo(x, y);
-    }
-    if (plate) { g.moveTo(0, -plate); g.lineTo(plate * 0.866, -plate / 2); }
-    if (between6) { g.moveTo(0, 0); g.lineTo(between6 / 2, -between6 * 0.866); }
-    g.stroke();
-    if (dots) { g.beginPath(); g.arc(0, -r * 0.88, r * 0.12, 0, 6.3); g.fill(); }
-    g.rotate(Math.PI / 3);
-  }
-  return canvas;
-}
+// A flake is three crossed bars with cut ends, as blunt as the slashes and letters of the site
+const bars = new Path2D(), arm = Math.sin(Math.PI / 3);
+for (const [x, y] of [[0, 1], [arm, 0.5], [arm, -0.5]]) { bars.moveTo(-x, -y); bars.lineTo(x, y); }
 
 // Light snowfall on a canvas; it stops when the tab or the canvas is out of sight
 function snowfall(canvas: HTMLCanvasElement) {
   const g = canvas.getContext('2d')!;
-  let flakes: { x: number; y: number; v: number; a: number; p: number; turn: number; spin: number; look: HTMLCanvasElement }[] = [];
+  let flakes: { x: number; y: number; v: number; a: number; p: number; turn: number; spin: number; r: number }[] = [];
   let w = 0, h = 0, ratio = 1, frame = 0, last = 0, on = false, seen = true;
   const size = () => {
     ratio = Math.min(devicePixelRatio || 1, 2);
     if (canvas.clientWidth === w && Math.abs(canvas.clientHeight - h) < 120) return;
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * ratio; canvas.height = h * ratio;
+    g.strokeStyle = '#eef4ff';
+    g.lineWidth = 0.3;
     flakes = Array.from({ length: Math.min(90, Math.max(24, Math.round((w * h) / 11000))) }, () => {
       const near = Math.random() ** 1.8, r = 1.7 + near * 5.3;
-      return { x: Math.random() * w, y: Math.random() * h, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), look: crystal(r, ratio) };
+      return { x: Math.random() * w, y: Math.random() * h, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), r };
     });
   };
   const clear = () => { g.resetTransform(); g.clearRect(0, 0, canvas.width, canvas.height); };
@@ -133,8 +109,9 @@ function snowfall(canvas: HTMLCanvasElement) {
       if (f.x > w + 10) f.x = -10;
       g.globalAlpha = f.a;
       const c = Math.cos(f.turn), n = Math.sin(f.turn);
-      g.setTransform(c, n, -n, c, f.x * ratio, f.y * ratio);
-      g.drawImage(f.look, -f.look.width / 2, -f.look.height / 2);
+      const k = f.r * ratio;
+      g.setTransform(c * k, n * k, -n * k, c * k, f.x * ratio, f.y * ratio);
+      g.stroke(bars);
     }
     frame = requestAnimationFrame(step);
   };
