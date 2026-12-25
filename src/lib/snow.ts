@@ -67,11 +67,11 @@ function caps() {
   type Edge = (w: number, el: HTMLElement) => Point[];
   const kinds: [string, number, number, number, number, Edge?][] = [
     // selector, size at the start, reach of full snow up and down (kept clear of the texts around), chance of snow at the start, edge
-    ['.card, .mod', 17, 28, 30, 1, (w) => [[0, 0], [w - cut, 0], [w, cut]]],
-    ['.slide a', 10, 32, 13, 1], ['.mod-text .btn', 7, 16, 13, 0.8], ['.points > div', 11, 25, 17, 0.85],
+    ['.card, .mod', 12, 22, 24, 1, (w) => [[0, 0], [w - cut, 0], [w, cut]]],
+    ['.slide a', 7, 25, 10, 1], ['.mod-text .btn', 5, 13, 10, 0.8], ['.points > div', 8, 20, 13, 0.85],
     // the slanted top of the orange panel; on wide screens the panel stands beside the picture and CSS hides this cap
-    ['.hero-text', 15, 30, 17, 1, (w, el) => [[0, 0], [w, -parseFloat(getComputedStyle(el).getPropertyValue('--rise')) || 0]]],
-    ['footer', 24, 70, 28, 1, (w, el) => [[0, parseFloat(getComputedStyle(el).getPropertyValue('--slope'))], [w, 0]]]
+    ['.hero-text', 11, 24, 13, 1, (w, el) => [[0, 0], [w, -parseFloat(getComputedStyle(el).getPropertyValue('--rise')) || 0]]],
+    ['footer', 17, 55, 22, 1, (w, el) => [[0, parseFloat(getComputedStyle(el).getPropertyValue('--slope'))], [w, 0]]]
   ];
   const watch = new ResizeObserver((list) => list.forEach(({ target }) => draw(target as HTMLElement)));
   const rules = new Map<Element, [number, number, number, Edge?]>();
