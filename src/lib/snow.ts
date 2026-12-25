@@ -49,6 +49,8 @@ function caps() {
     // selector, size, chance, edge
     ['.card, .mod', 17, 1, (w) => [[0, 0], [w - cut, 0], [w, cut]]],
     ['.slide a', 10, 1], ['.mod-text .btn', 7, 0.8], ['.points > div', 11, 0.85],
+    // the slanted top of the orange panel; on wide screens the panel stands beside the picture and CSS hides this cap
+    ['.hero-text', 15, 1, (w, el) => [[0, 0], [w, -parseFloat(getComputedStyle(el).getPropertyValue('--rise')) || 0]]],
     ['footer', 24, 1, (w, el) => [[0, parseFloat(getComputedStyle(el).getPropertyValue('--slope'))], [w, 0]]]
   ];
   const watch = new ResizeObserver((list) => list.forEach(({ target }) => draw(target as HTMLElement)));
@@ -81,11 +83,26 @@ function caps() {
 const bars = new Path2D(), arm = Math.sin(Math.PI / 3);
 for (const [x, y] of [[0, 1], [arm, 0.5], [arm, -0.5]]) { bars.moveTo(-x, -y); bars.lineTo(x, y); }
 
+// The snowfall starts light and gets thicker with the time spent on the site, up to `most` times after `full` seconds.
+// Only visible time counts. It carries over to the next page of the site; a new visit starts light again
+const most = 3, full = 240;
+let spent = 0;
+function clock() {
+  const inside = document.referrer.startsWith(location.origin + '/');
+  try { if (inside) spent = Number(sessionStorage.getItem('snow-time')) || 0; } catch { /* storage is blocked */ }
+  setInterval(() => {
+    if (document.hidden) return;
+    spent++;
+    try { sessionStorage.setItem('snow-time', String(spent)); } catch { /* storage is blocked */ }
+  }, 1000);
+}
+
 // Light snowfall on a canvas; it stops when the tab or the canvas is out of sight
 function snowfall(canvas: HTMLCanvasElement) {
   const g = canvas.getContext('2d')!;
   let flakes: { x: number; y: number; v: number; a: number; p: number; turn: number; spin: number; r: number }[] = [];
-  let w = 0, h = 0, ratio = 1, frame = 0, last = 0, on = false, seen = true;
+  let w = 0, h = 0, ratio = 1, start = 0, frame = 0, last = 0, on = false, seen = true;
+  const count = () => Math.round(start * (1 + (most - 1) * Math.min(1, spent / full)));
   const size = () => {
     ratio = Math.min(devicePixelRatio || 1, 2);
     if (canvas.clientWidth === w && Math.abs(canvas.clientHeight - h) < 120) return;
@@ -93,9 +110,11 @@ function snowfall(canvas: HTMLCanvasElement) {
     canvas.width = w * ratio; canvas.height = h * ratio;
     g.strokeStyle = '#eef4ff';
     g.lineWidth = 0.3;
-    flakes = Array.from({ length: Math.min(90, Math.max(24, Math.round((w * h) / 11000))) }, () => {
+    start = Math.min(90, Math.max(24, Math.round((w * h) / 11000)));
+    const now = count(); // the rest waits above the top edge for its turn
+    flakes = Array.from({ length: start * most }, (_, i) => {
       const near = Math.random() ** 1.8, r = 1.7 + near * 5.3;
-      return { x: Math.random() * w, y: Math.random() * h, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), r };
+      return { x: Math.random() * w, y: i < now ? Math.random() * h : -10, v: 14 + near * 30, a: 0.35 + near * 0.4, p: Math.random() * 6.3, turn: Math.random() * 6.3, spin: between(-0.5, 0.5), r };
     });
   };
   const clear = () => { g.resetTransform(); g.clearRect(0, 0, canvas.width, canvas.height); };
@@ -103,7 +122,7 @@ function snowfall(canvas: HTMLCanvasElement) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     clear();
-    for (const f of flakes) {
+    for (const f of flakes.slice(0, count())) {
       f.y += f.v * dt; f.p += dt * 0.7; f.turn += f.spin * dt; f.x += Math.sin(f.p) * 9 * dt + f.v * 0.12 * dt;
       if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
       if (f.x > w + 10) f.x = -10;
@@ -129,6 +148,7 @@ function snowfall(canvas: HTMLCanvasElement) {
 
 export function snow() {
   caps();
+  clock();
   const layers = [...document.querySelectorAll<HTMLCanvasElement>('canvas.fall')].map(snowfall);
   const button = document.querySelector<HTMLButtonElement>('.snow-switch')!;
   let saved: string | null = null;

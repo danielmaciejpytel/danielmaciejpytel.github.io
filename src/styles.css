@@ -143,16 +143,18 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--
 /* snow */
 .fall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.6}
 .hero-pic .fall{position:absolute;z-index:1;opacity:1}
+.hero-text>.snow{display:none}
 .snow{position:absolute;z-index:2;width:1px;height:1px;max-width:none;overflow:visible;pointer-events:none;fill:#eef4ff;filter:drop-shadow(0 1px 1px #5b6b8a80)}
 @media(min-width:700px){footer{--slope:52px}}@media(min-width:1200px){footer{--slope:76px}}
 
 @media(max-width:960px){
   .nav.home nav,.nav.sub .nav-name{color:var(--ink)}
-  .hero,.hero.sub{display:block;min-height:0}
-  .hero-pic,.hero.sub .hero-pic{position:relative;inset:auto;width:100%;height:clamp(380px,56svh,520px);clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+  .hero,.hero.sub{display:block;min-height:0;--rise:44px}
+  .hero-pic,.hero.sub .hero-pic{position:relative;inset:auto;width:100%;height:clamp(380px,56svh,520px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--rise)),0 100%)}
   .hero.sub .hero-pic{height:300px}
   .slide a{bottom:98px;left:24px}.dots{bottom:46px;left:24px}
-  .hero-text,.hero.sub .hero-text{margin:0;padding:20px 24px 48px}
+  .hero-text>.snow{display:block}
+  .hero-text,.hero.sub .hero-text{position:relative;margin:0;padding:20px 24px 48px}
   .brush,.foot .brush{font-size:clamp(26px,8.2vw,44px)}
   .bar{margin-right:-24px;padding-inline:20px 16px}
   .hero h1{font-size:clamp(58px,18.6vw,130px)}
