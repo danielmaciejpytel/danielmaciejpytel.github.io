@@ -48,7 +48,7 @@ function caps() {
   const kinds: [string, number, number, ((w: number, el: HTMLElement) => Point[])?][] = [
     // selector, size, chance, edge
     ['.card, .mod', 17, 1, (w) => [[0, 0], [w - cut, 0], [w, cut]]],
-    ['.bar', 10, 1], ['.slide a', 10, 1], ['.mod-text .btn', 7, 0.8], ['.points > div', 11, 0.85],
+    ['.slide a', 10, 1], ['.mod-text .btn', 7, 0.8], ['.points > div', 11, 0.85],
     ['footer', 24, 1, (w, el) => [[0, parseFloat(getComputedStyle(el).getPropertyValue('--slope'))], [w, 0]]]
   ];
   const watch = new ResizeObserver((list) => list.forEach(({ target }) => draw(target as HTMLElement)));
